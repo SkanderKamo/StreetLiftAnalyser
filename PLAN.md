@@ -1,0 +1,67 @@
+# Plan StreetLiftAnalyser
+
+Une session Claude Code par étape. À la fin de chaque session :
+
+1. Lancer `uv run pytest` et `uv run ruff check .` : tout doit passer.
+2. Cocher l'étape terminée ici (`- [x]`) et noter la date.
+3. Committer sur la branche de l'étape, puis ouvrir une pull request (ou
+   fusionner dans `main` si tu travailles sans GitHub).
+
+## Étapes
+
+- [ ] **1. Socle du dépôt**
+  - Livrable : `pyproject.toml` (uv, Python 3.12), arborescence de `CLAUDE.md`,
+    `README.md` de vision, `.gitignore` (vidéos, `data/raw/`), ruff, pytest,
+    CI GitHub Actions avec un test factice.
+  - Fini quand : `uv sync`, `uv run pytest` et la CI passent.
+
+- [ ] **2. Base documentaire**
+  - Livrable : `knowledge/rules/*.yaml` (un fichier par critère : exercice,
+    fédération, description, mesure, seuil, source, niveau) et
+    `knowledge/sources.md`. Un chargeur Python valide ces fichiers.
+  - Fini quand : au moins 6 critères (fin de traction, profondeur du dip,
+    verrouillage, pour WSF et ISF) sont chargés et testés.
+
+- [ ] **3. Extraction de pose sur tes vidéos**
+  - Livrable : `src/streetlift/pose/` qui lance Sports2D sur une vidéo et
+    renvoie un tableau d'angles par image (coude, épaule, hanche, gauche et
+    droite) ; 2 ou 3 vidéos de profil de toi (dip et traction) dans
+    `data/samples/`.
+  - Fini quand : une commande produit un CSV d'angles et une vidéo annotée
+    pour chaque exemple.
+
+- [ ] **4. Répétitions et phases**
+  - Livrable : `src/streetlift/reps/` qui lisse les courbes et découpe chaque
+    répétition en phases (verrouillage haut, descente, bas, montée).
+  - Fini quand : le nombre de répétitions détectées est exact sur tes vidéos
+    et les tests sur des courbes synthétiques passent.
+
+- [ ] **5. Moteur de règles**
+  - Livrable : `src/streetlift/rules/` qui juge chaque répétition valide ou
+    non, avec la raison et la source du critère.
+  - Fini quand : chaque critère de l'étape 2 a un test « valide » et un test
+    « refusé ».
+
+- [ ] **6. Profils de référence des pros**
+  - Livrable : angles extraits de 3 à 5 athlètes (voir `CLAUDE.md`) dans
+    `data/reference/`, avec la source de chaque vidéo. Aucune vidéo dans Git.
+  - Fini quand : chaque athlète a au moins un dip ou une traction découpé en
+    phases.
+
+- [ ] **7. Comparaison**
+  - Livrable : `src/streetlift/compare/` qui compare tes courbes à celles des
+    pros (amplitude, profondeur, durée des phases, symétrie), avec des courbes
+    normalisées dans le temps.
+  - Fini quand : un rapport liste les 3 plus grands écarts avec leur valeur.
+
+- [ ] **8. Démo et présentation**
+  - Livrable : appli Streamlit (envoi d'une vidéo, verdict par répétition,
+    comparaison, sources), mise en ligne ; README avec GIF, résultats chiffrés
+    et section « limites ».
+  - Fini quand : quelqu'un d'extérieur peut tester la démo depuis le lien du
+    README.
+
+## Journal
+
+| Date | Étape | Note |
+| --- | --- | --- |
