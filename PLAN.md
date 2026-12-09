@@ -9,7 +9,7 @@ Une session Claude Code par étape. À la fin de chaque session :
 
 ## Étapes
 
-- [ ] **1. Socle du dépôt**
+- [x] **1. Socle du dépôt** (2026-12-09)
   - Livrable : `pyproject.toml` (uv, Python 3.12), arborescence de `CLAUDE.md`,
     `README.md` de vision, `.gitignore` (vidéos, `data/raw/`), ruff, pytest,
     CI GitHub Actions avec un test factice.
@@ -65,3 +65,4 @@ Une session Claude Code par étape. À la fin de chaque session :
 
 | Date | Étape | Note |
 | --- | --- | --- |
+| 2026-12-09 | 1 | Socle : uv, Python 3.12, ruff, pytest, CI GitHub Actions, licence MIT. |
