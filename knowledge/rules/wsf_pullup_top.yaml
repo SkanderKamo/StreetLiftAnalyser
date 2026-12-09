@@ -1,0 +1,27 @@
+id: wsf_pullup_top
+exercise: pullup
+federation: WSF
+criterion: pullup_top
+phases: [top]
+description: >-
+  En haut de la traction, la pointe du menton doit passer au-dessus de la
+  barre et en avant de celle-ci.
+measurement:
+  metric: chin_above_bar_ratio
+  comparison: ">="
+  threshold: -0.05
+  unit: ratio
+  tolerance_source: project
+  rationale: >-
+    Même tolérance que pour l'ISF (erreur d'estimation du menton et de la
+    barre). La condition « en avant de la barre » n'est pas mesurée : la
+    position horizontale de la barre n'est pas connue.
+source:
+  id: sportscategory-streetlifting
+  url: https://www.sportscategory.info/en/articles/streetlifting
+  section: "Tableau comparatif WSF / ISF, traction"
+  quote: "Tip of the chin above the bar and forward past it"
+  accessed: 2026-12-09
+level: regle
+status: a_confirmer
+notes: Source de seconde main ; à confirmer dans les règles techniques WSF (wsf-technical-rules).

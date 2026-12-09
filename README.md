@@ -73,6 +73,16 @@ tests/            tests sur des séries d'angles synthétiques
 - Aucune vidéo d'athlète n'est stockée dans le dépôt : seuls les angles
   extraits sont conservés, avec la source (URL, compétition, date).
 - Toute affirmation technique renvoie à [knowledge/sources.md](knowledge/sources.md).
+- Chaque critère de règlement est un fichier YAML de
+  [knowledge/rules/](knowledge/rules/) : exercice, fédération, phase, mesure,
+  seuil, section du règlement citée, niveau de confiance et état de
+  vérification. Les mesures sont définies dans
+  [knowledge/metrics.md](knowledge/metrics.md).
+- Les seuils distinguent l'exigence du règlement (`rule`) de la tolérance
+  choisie par le projet (`project`), plus souple, pour absorber l'erreur de la
+  pose et accompagner des pratiquants débutants.
+- Critères ISF vérifiés sur le règlement officiel v6.1 ; critères WSF tirés
+  d'un résumé de seconde main, en attente de confirmation.
 
 ## Limites connues
 
