@@ -1,0 +1,27 @@
+id: isf_dip_hip_depth
+exercise: dip
+federation: ISF
+criterion: hip_depth
+phases: [bottom]
+description: >-
+  En bas du dip, le point le plus haut du bord inférieur de la ceinture doit
+  être visiblement sous le haut des barres. Le bassin descend avec les épaules :
+  laisser les hanches hautes en ne baissant que les épaules est refusé.
+measurement:
+  metric: hip_below_bar_ratio
+  comparison: ">="
+  threshold: -0.05
+  unit: ratio
+  tolerance_source: project
+  rationale: >-
+    La hanche détectée approche le bas de la ceinture, et la ceinture lestée
+    gêne sa détection. On tolère un écart de 5 % de la longueur du bras.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.2 Dip, Technical Standard, Bottom point et Pelvis (p. 16)"
+  quote: "the lower edge of the belt is visibly below the top of the bars"
+  accessed: 2026-12-09
+level: regle
+status: verifie
+notes: Nouveauté de la v6.1 ; à vérifier dans la v6.0 en vigueur jusqu'au 31/12/2026.
