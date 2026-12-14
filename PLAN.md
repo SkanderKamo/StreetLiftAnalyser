@@ -67,3 +67,4 @@ Une session Claude Code par étape. À la fin de chaque session :
 | --- | --- | --- |
 | 2026-12-09 | 1 | Socle : uv, Python 3.12, ruff, pytest, CI GitHub Actions, licence MIT. |
 | 2026-12-09 | 2 | 9 critères YAML (6 ISF vérifiés sur la v6.1, 3 WSF à confirmer), chargeur pydantic, `sources.md`, `metrics.md`. Seuils provisoires souples, à calibrer à l'étape 5. |
+| 2026-12-13 | 3 (en cours) | `pose/` : Sports2D en extra optionnel, lecture TRC, angles recalculés (180° = tendu), menton estimé, commande `streetlift-pose`. Chaîne validée sur la vidéo de démo de Sports2D. Reste : passer sur 2 ou 3 vidéos du propriétaire. |
