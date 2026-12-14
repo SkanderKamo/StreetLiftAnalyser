@@ -1,0 +1,26 @@
+id: isf_dip_shoulder_depression
+exercise: dip
+federation: ISF
+criterion: shoulder_depression
+phases: [start, top, end]
+description: >-
+  En appui, les épaules sont abaissées, sans haussement vers les oreilles. Une
+  position neutre ou en protraction est permise.
+measurement:
+  metric: ear_shoulder_gap_ratio
+  comparison: ">="
+  threshold: 0.25
+  unit: ratio
+  tolerance_source: project
+  rationale: >-
+    Le règlement ne donne pas de mesure. Seuil provisoire et volontairement
+    bas, à calibrer à l'étape 5 ; de profil, le haussement d'épaules se voit
+    mal, ce retour restera indicatif.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.2 Dip, Starting Position (p. 15) et Technical Standard, Top point (p. 16)"
+  quote: "Shoulders are depressed, with no sagging of the shoulder girdle"
+  accessed: 2026-12-09
+level: regle
+status: verifie

@@ -1,0 +1,26 @@
+id: isf_pullup_lockout
+exercise: pullup
+federation: ISF
+criterion: lockout
+phases: [start, bottom]
+description: >-
+  La traction part d'une suspension bras complètement tendus, et les bras
+  doivent être de nouveau tendus en bas de chaque répétition.
+measurement:
+  metric: elbow_angle_deg
+  comparison: ">="
+  threshold: 165
+  unit: deg
+  tolerance_source: project
+  rationale: >-
+    Le règlement demande 180°. L'angle du coude estimé de profil a une erreur
+    de plusieurs degrés et l'avant-bras masque souvent le coude : 165°
+    laisse cette marge sans accepter une flexion nette.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.1 Pull-Up, Starting Position (p. 11) et Technical Standard, Bottom point (p. 12)"
+  quote: "Arms fully extended (180°); body stable without swing; feet downward"
+  accessed: 2026-12-09
+level: regle
+status: verifie

@@ -1,0 +1,26 @@
+id: wsf_dip_depth
+exercise: dip
+federation: WSF
+criterion: depth
+phases: [bottom]
+description: >-
+  En bas du dip, le bras (épaule-coude) doit être au moins parallèle aux
+  barres, ou plus bas.
+measurement:
+  metric: upper_arm_below_horizontal_deg
+  comparison: ">="
+  threshold: -5
+  unit: deg
+  tolerance_source: project
+  rationale: >-
+    Parallèle correspond à 0°. On accepte 5° au-dessus de l'horizontale pour
+    l'erreur de la pose et l'inclinaison possible de la caméra.
+source:
+  id: sportscategory-streetlifting
+  url: https://www.sportscategory.info/en/articles/streetlifting
+  section: "Tableau comparatif WSF / ISF, profondeur du dip"
+  quote: "Upper arm parallel or lower"
+  accessed: 2026-12-09
+level: regle
+status: a_confirmer
+notes: Source de seconde main ; à confirmer dans les règles techniques WSF (wsf-technical-rules).

@@ -15,7 +15,7 @@ Une session Claude Code par étape. À la fin de chaque session :
     CI GitHub Actions avec un test factice.
   - Fini quand : `uv sync`, `uv run pytest` et la CI passent.
 
-- [ ] **2. Base documentaire**
+- [x] **2. Base documentaire** (2026-12-09)
   - Livrable : `knowledge/rules/*.yaml` (un fichier par critère : exercice,
     fédération, description, mesure, seuil, source, niveau) et
     `knowledge/sources.md`. Un chargeur Python valide ces fichiers.
@@ -66,3 +66,4 @@ Une session Claude Code par étape. À la fin de chaque session :
 | Date | Étape | Note |
 | --- | --- | --- |
 | 2026-12-09 | 1 | Socle : uv, Python 3.12, ruff, pytest, CI GitHub Actions, licence MIT. |
+| 2026-12-09 | 2 | 9 critères YAML (6 ISF vérifiés sur la v6.1, 3 WSF à confirmer), chargeur pydantic, `sources.md`, `metrics.md`. Seuils provisoires souples, à calibrer à l'étape 5. |

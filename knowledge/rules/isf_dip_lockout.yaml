@@ -1,0 +1,25 @@
+id: isf_dip_lockout
+exercise: dip
+federation: ISF
+criterion: lockout
+phases: [start, top, end]
+description: >-
+  Le dip part d'un appui bras tendus, coudes verrouillés, et se termine coudes
+  complètement tendus, sans sortir du verrouillage.
+measurement:
+  metric: elbow_angle_deg
+  comparison: ">="
+  threshold: 165
+  unit: deg
+  tolerance_source: project
+  rationale: >-
+    Le règlement demande 180°. On laisse 15° de marge pour l'erreur de la pose
+    de profil et pour les pratiquants dont le coude ne s'étend pas tout à fait.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.2 Dip, Starting Position (p. 15) et Technical Standard, Top point (p. 16)"
+  quote: "The athlete supports themselves on straight arms, elbows fully locked (180°)"
+  accessed: 2026-12-09
+level: regle
+status: verifie

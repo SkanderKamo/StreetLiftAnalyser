@@ -1,0 +1,26 @@
+id: wsf_dip_lockout
+exercise: dip
+federation: WSF
+criterion: lockout
+phases: [start, end]
+description: >-
+  Le dip part d'un appui coudes complètement tendus et se termine en revenant
+  coudes verrouillés, en un seul effort.
+measurement:
+  metric: elbow_angle_deg
+  comparison: ">="
+  threshold: 165
+  unit: deg
+  tolerance_source: project
+  rationale: >-
+    « Coudes tendus » ne donne pas d'angle. 165° laisse une marge pour
+    l'erreur de la pose de profil, comme pour l'ISF.
+source:
+  id: sportscategory-streetlifting
+  url: https://www.sportscategory.info/en/articles/streetlifting
+  section: "Règles WSF, position de départ et fin du dip"
+  quote: "Elbows fully straight, torso upright"
+  accessed: 2026-12-09
+level: regle
+status: a_confirmer
+notes: Source de seconde main ; à confirmer dans les règles techniques WSF (wsf-technical-rules).

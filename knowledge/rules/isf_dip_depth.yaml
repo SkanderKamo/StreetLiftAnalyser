@@ -1,0 +1,28 @@
+id: isf_dip_depth
+exercise: dip
+federation: ISF
+criterion: depth
+phases: [bottom]
+description: >-
+  En bas du dip, le point le plus haut de l'arrière de l'épaule (deltoïde
+  postérieur) doit être visiblement sous le point le plus haut du coude, avant
+  le début de la remontée. Épaule au niveau du coude : répétition refusée.
+measurement:
+  metric: shoulder_below_elbow_ratio
+  comparison: ">="
+  threshold: 0.0
+  unit: ratio
+  tolerance_source: project
+  rationale: >-
+    Le règlement refuse une épaule au niveau du coude. La pose donne le centre
+    des articulations, pas le haut du deltoïde ni du coude : on accepte
+    l'épaule au niveau du coude et on signalera la marge comme insuffisante
+    en compétition.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.2 Dip, Technical Standard, Bottom point (p. 16)"
+  quote: "rear of the shoulder (rear deltoid) is visibly below the highest point of the elbow"
+  accessed: 2026-12-09
+level: regle
+status: verifie

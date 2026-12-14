@@ -1,0 +1,29 @@
+id: isf_pullup_top
+exercise: pullup
+federation: ISF
+criterion: pullup_top
+phases: [top]
+description: >-
+  En haut de la traction, le point le plus bas du menton (pas de la barbe)
+  doit passer au-dessus du bord supérieur de la barre. Menton au niveau de la
+  barre : répétition refusée. Pencher la tête en arrière est permis ; le menton
+  n'a pas à passer devant la barre.
+measurement:
+  metric: chin_above_bar_ratio
+  comparison: ">="
+  threshold: -0.05
+  unit: ratio
+  tolerance_source: project
+  rationale: >-
+    Le règlement exige un menton strictement au-dessus de la barre. La barre
+    est estimée par les poignets et le menton par interpolation : on accepte
+    un écart de 5 % de la longueur du bras (environ 1,5 cm) pour ne pas
+    refuser une bonne répétition à cause de l'erreur de mesure.
+source:
+  id: isf-technical-rules-v6-1
+  url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
+  section: "§ 4.1 Pull-Up, Technical Standard, Top point (p. 12)"
+  quote: "The lowest point of the chin (not the beard) is above the top edge of the bar"
+  accessed: 2026-12-09
+level: regle
+status: verifie
