@@ -44,3 +44,48 @@ Approximations à garder en tête :
 - **Oreille** : absente des sorties de Sports2D avec ce modèle. Pour
   `ear_shoulder_gap_ratio`, l'étape 5 devra soit utiliser le point `head`
   (sommet du crâne estimé), soit activer un modèle qui garde les oreilles.
+
+## Répétitions et phases (étape 4)
+
+`src/streetlift/reps/` découpe une série à partir du seul angle du coude, côté
+le mieux vu par la caméra (le moins bruité). Dip et traction ont la même
+forme au coude : tendu, flexion, plié, extension.
+
+| Phase du coude | Dip | Traction |
+| --- | --- | --- |
+| tendu (`extended`) | `lockout` | `hang` |
+| flexion (`flexing`) | `descent` | `ascent` |
+| plié (`flexed`) | `bottom` | `top` |
+| extension (`extending`) | `ascent` | `descent` |
+
+Repères d'une répétition (`Rep`, indices d'image) et lien avec les moments
+des critères (`phases` des fichiers `rules/`) :
+
+| Moment d'un critère | Images de la répétition |
+| --- | --- |
+| `start` | tenue de départ, de `start` à `flexing_start - 1` |
+| `bottom` (dip) / `top` (traction) | coude plié, de `flexed_start` à `flexed_end` ; `lowest` = angle minimal |
+| `end` | tenue finale, de `extended_again` à `end` |
+
+Le dip a aussi un moment `top` dans `rules/` (verrouillage) : ce sont les
+tenues coude tendu, `start` et `end`.
+
+Méthode, et réglages choisis par le projet (pas une exigence de règlement) :
+
+- **Lissage** : filtre médian sur 0,2 s contre les pics isolés, puis
+  passe-bas de Butterworth à 3 Hz appliqué en aller-retour (sans décalage
+  dans le temps). Les trous de détection ne sont pas comblés.
+- **Comptage** : un point bas compte s'il est au moins 60° sous les sommets
+  qui l'entourent, puis si le coude remonte à 15 % de l'amplitude du sommet
+  de départ sans se replier de plus de 15° en chemin. Une répétition ne
+  traverse jamais un trou de détection.
+- **Phases** : le « sommet » et le « bas » couvrent les images à moins de
+  10 % de l'amplitude de l'angle maximal ou minimal ; la flexion et
+  l'extension sont entre les deux.
+
+Calibrage sur les deux dips du propriétaire (`tests/data/`) : les vraies
+répétitions font 90 à 105° d'amplitude, les flexions de mise en place 45 à
+50°. Pendant la remontée, le coude ne se replie pas (moins de 1°) sur une
+vraie répétition, mais de 31 à 40° quand le pratiquant descend puis quitte
+les barres. Une répétition comptée n'est pas forcément valide : le jugement
+est fait par `rules/` (étape 5).

@@ -30,7 +30,7 @@ Une session Claude Code par étape. À la fin de chaque session :
   - Fini quand : une commande produit un CSV d'angles et une vidéo annotée
     pour chaque exemple.
 
-- [ ] **4. Répétitions et phases**
+- [x] **4. Répétitions et phases** (2026-12-19)
   - Livrable : `src/streetlift/reps/` qui lisse les courbes et découpe chaque
     répétition en phases (verrouillage haut, descente, bas, montée).
   - Fini quand : le nombre de répétitions détectées est exact sur tes vidéos
@@ -68,3 +68,4 @@ Une session Claude Code par étape. À la fin de chaque session :
 | 2026-12-09 | 1 | Socle : uv, Python 3.12, ruff, pytest, CI GitHub Actions, licence MIT. |
 | 2026-12-09 | 2 | 9 critères YAML (6 ISF vérifiés sur la v6.1, 3 WSF à confirmer), chargeur pydantic, `sources.md`, `metrics.md`. Seuils provisoires souples, à calibrer à l'étape 5. |
 | 2026-12-18 | 3 | `pose/` : Sports2D en extra optionnel, lecture TRC, angles recalculés (180° = tendu), menton estimé, commande `streetlift-pose`. Pratiquant choisi comme la piste la plus longue (le tri de Sports2D retenait une piste d'1 s). Deux dips du propriétaire : détecté sur 94 % et 70 % des images, 5 répétitions visibles sur chaque courbe du coude. Le bras caché est bruité : l'étape 4 devra choisir le côté visible. Vidéo de traction à ajouter avant l'étape 5. |
+| 2026-12-19 | 4 | `reps/` : côté le moins bruité (gauche sur les deux vidéos), filtre médian puis Butterworth 3 Hz par morceau sans NaN, points bas de proéminence ≥ 60°, remontée exigée sans rechute de plus de 15°, phases à 10 % de l'amplitude, noms selon l'exercice. Commande `streetlift-reps`. Compte exact : 4 et 5 répétitions (mises en place à ~50° et sorties de barres écartées). Angles du coude des deux séries versionnés dans `tests/data/` pour un test de non-régression en CI. Traction testée seulement sur courbes synthétiques. |
