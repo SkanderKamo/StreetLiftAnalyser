@@ -11,6 +11,13 @@ from streetlift.pose.extract import (
 )
 
 
+def _deleted_person_trc(trc_text: str) -> str:
+    """TRC d'une personne écartée par Sports2D : coordonnées à zéro."""
+    header = trc_text.splitlines()[:5]
+    rows = [f"{i}\t{i / 30:.4f}" + "\t0.0" * 9 for i in range(2)]
+    return "\n".join(header + rows) + "\n"
+
+
 def test_build_sports2d_config_targets_one_profile_video(tmp_path):
     video = tmp_path / "samples" / "dip_01.mp4"
     config = build_sports2d_config(video, tmp_path / "out")
@@ -19,10 +26,13 @@ def test_build_sports2d_config_targets_one_profile_video(tmp_path):
     assert base["video_input"] == ["dip_01.mp4"]
     assert Path(base["video_dir"]) == video.parent.resolve()
     assert Path(base["result_dir"]) == (tmp_path / "out").resolve()
-    assert base["nb_persons_to_detect"] == 1
+    # Toutes les personnes sont gardées : le choix se fait ensuite.
+    assert base["nb_persons_to_detect"] == "all"
+    assert base["calculate_angles"] is True
     assert base["show_realtime_results"] is False
     assert base["save_vid"] is True
     assert config["post-processing"]["filter"] is False
+    assert config["post-processing"]["fill_large_gaps_with"] == "nan"
     assert config["px_to_meters_conversion"]["to_meters"] is False
     assert config["kinematics"]["do_ik"] is False
 
@@ -30,17 +40,22 @@ def test_build_sports2d_config_targets_one_profile_video(tmp_path):
 def test_find_sports2d_outputs(tmp_path, trc_text):
     output_dir = tmp_path / "dip_01_Sports2D"
     output_dir.mkdir()
-    (output_dir / "dip_01_Sports2D_px_person00.trc").write_text(trc_text)
+    for i in (1, 0):
+        (output_dir / f"dip_01_Sports2D_px_person{i:02d}.trc").write_text(trc_text)
+    (output_dir / "dip_01_Sports2D_m_person00.trc").write_text(trc_text)
     (output_dir / "dip_01_Sports2D.mp4").write_bytes(b"")
 
     outputs = find_sports2d_outputs(output_dir)
 
-    assert outputs.keypoints_trc.name == "dip_01_Sports2D_px_person00.trc"
+    assert [p.name for p in outputs.keypoints_trc_files] == [
+        "dip_01_Sports2D_px_person00.trc",
+        "dip_01_Sports2D_px_person01.trc",
+    ]
     assert outputs.annotated_video == output_dir / "dip_01_Sports2D.mp4"
 
 
 def test_find_sports2d_outputs_without_pose_raises(tmp_path):
-    with pytest.raises(FileNotFoundError, match="person00"):
+    with pytest.raises(FileNotFoundError, match="personNN"):
         find_sports2d_outputs(tmp_path)
 
 
@@ -65,11 +80,14 @@ def test_main_writes_csv_files(tmp_path, monkeypatch, trc_text):
     def fake_run_sports2d(video_path: Path, result_dir: Path) -> Sports2DOutputs:
         raw_dir = result_dir / f"{video_path.stem}_Sports2D"
         raw_dir.mkdir(parents=True)
-        trc = raw_dir / f"{raw_dir.name}_px_person00.trc"
-        trc.write_text(trc_text)
+        # Piste 0 : personne écartée (zéros) ; piste 1 : le pratiquant.
+        brief = raw_dir / f"{raw_dir.name}_px_person00.trc"
+        brief.write_text(_deleted_person_trc(trc_text))
+        main = raw_dir / f"{raw_dir.name}_px_person01.trc"
+        main.write_text(trc_text)
         video = raw_dir / f"{raw_dir.name}.mp4"
         video.write_bytes(b"fake")
-        return Sports2DOutputs(raw_dir, trc, video)
+        return Sports2DOutputs(raw_dir, (brief, main), video)
 
     monkeypatch.setattr(cli, "run_sports2d", fake_run_sports2d)
 
@@ -80,6 +98,8 @@ def test_main_writes_csv_files(tmp_path, monkeypatch, trc_text):
     keypoints = pd.read_csv(result_dir / "keypoints.csv")
     assert len(angles) == len(keypoints) == 2
     assert "left_hip_angle_deg" in angles.columns
+    # C'est bien la piste du pratiquant qui est gardée, pas celle à zéro.
+    assert keypoints.loc[0, "hip_x_px"] == pytest.approx(100.5)
     assert (result_dir / "annotated.mp4").read_bytes() == b"fake"
 
     # `--reuse` relit les sorties existantes sans relancer Sports2D.

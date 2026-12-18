@@ -22,7 +22,7 @@ Une session Claude Code par étape. À la fin de chaque session :
   - Fini quand : au moins 6 critères (fin de traction, profondeur du dip,
     verrouillage, pour WSF et ISF) sont chargés et testés.
 
-- [ ] **3. Extraction de pose sur tes vidéos**
+- [x] **3. Extraction de pose sur tes vidéos** (2026-12-18)
   - Livrable : `src/streetlift/pose/` qui lance Sports2D sur une vidéo et
     renvoie un tableau d'angles par image (coude, épaule, hanche, gauche et
     droite) ; 2 ou 3 vidéos de profil de toi (dip et traction) dans
@@ -67,4 +67,4 @@ Une session Claude Code par étape. À la fin de chaque session :
 | --- | --- | --- |
 | 2026-12-09 | 1 | Socle : uv, Python 3.12, ruff, pytest, CI GitHub Actions, licence MIT. |
 | 2026-12-09 | 2 | 9 critères YAML (6 ISF vérifiés sur la v6.1, 3 WSF à confirmer), chargeur pydantic, `sources.md`, `metrics.md`. Seuils provisoires souples, à calibrer à l'étape 5. |
-| 2026-12-13 | 3 (en cours) | `pose/` : Sports2D en extra optionnel, lecture TRC, angles recalculés (180° = tendu), menton estimé, commande `streetlift-pose`. Chaîne validée sur la vidéo de démo de Sports2D. Reste : passer sur 2 ou 3 vidéos du propriétaire. |
+| 2026-12-18 | 3 | `pose/` : Sports2D en extra optionnel, lecture TRC, angles recalculés (180° = tendu), menton estimé, commande `streetlift-pose`. Pratiquant choisi comme la piste la plus longue (le tri de Sports2D retenait une piste d'1 s). Deux dips du propriétaire : détecté sur 94 % et 70 % des images, 5 répétitions visibles sur chaque courbe du coude. Le bras caché est bruité : l'étape 4 devra choisir le côté visible. Vidéo de traction à ajouter avant l'étape 5. |

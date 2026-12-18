@@ -12,11 +12,15 @@ snake_case anglais (`RShoulder` devient `right_shoulder`).
 
 import io
 import re
+from collections.abc import Sequence
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 TRC_HEADER_LINES = 5
+# Part minimale de points détectés pour qu'une image compte comme « présente ».
+MIN_VISIBLE_POINTS_RATIO = 0.5
 _NAMES_LINE = 3
 _SIDE_PREFIX = re.compile(r"^(?P<side>[LR])(?=[A-Z])")
 _CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
@@ -70,3 +74,31 @@ def parse_trc(text: str) -> pd.DataFrame:
 def read_trc(path: Path) -> pd.DataFrame:
     """Lit un fichier TRC de Sports2D et renvoie le tableau large de points."""
     return parse_trc(Path(path).read_text(encoding="utf-8"))
+
+
+def visible_frames_mask(keypoints: pd.DataFrame) -> pd.Series:
+    """Indique les images où la personne est détectée.
+
+    Une image compte si au moins `MIN_VISIBLE_POINTS_RATIO` des points ont des
+    coordonnées valides. Sports2D écrit des zéros pour une personne qu'il
+    écarte : un point en (0, 0) est donc considéré comme absent.
+    """
+    x = keypoints.filter(regex=r"_x_px$").to_numpy(dtype=float)
+    y = keypoints.filter(regex=r"_y_px$").to_numpy(dtype=float)
+    if x.shape[1] == 0:
+        return pd.Series(False, index=keypoints.index)
+    valid = ~np.isnan(x) & ~np.isnan(y) & ~((x == 0) & (y == 0))
+    return pd.Series(valid.mean(axis=1) >= MIN_VISIBLE_POINTS_RATIO, keypoints.index)
+
+
+def select_main_person(tracks: Sequence[pd.DataFrame]) -> int:
+    """Renvoie l'indice de la piste présente sur le plus d'images.
+
+    Sur une vidéo filmée en salle, le pratiquant est la personne suivie le
+    plus longtemps ; les passants et les pistes coupées sont plus brefs. En
+    cas d'égalité, la première piste l'emporte.
+    """
+    if not tracks:
+        raise ValueError("Aucune piste de personne à départager.")
+    counts = [int(visible_frames_mask(track).sum()) for track in tracks]
+    return int(np.argmax(counts))

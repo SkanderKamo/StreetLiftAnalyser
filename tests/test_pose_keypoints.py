@@ -1,8 +1,16 @@
 import math
 
+import numpy as np
+import pandas as pd
 import pytest
 
-from streetlift.pose.keypoints import parse_trc, read_trc, to_point_name
+from streetlift.pose.keypoints import (
+    parse_trc,
+    read_trc,
+    select_main_person,
+    to_point_name,
+    visible_frames_mask,
+)
 
 
 @pytest.mark.parametrize(
@@ -53,3 +61,37 @@ def test_read_trc_reads_file(tmp_path, trc_text):
     path = tmp_path / "demo_px_person00.trc"
     path.write_text(trc_text, encoding="utf-8")
     assert len(read_trc(path)) == 2
+
+
+def _track(xy_per_frame: list[list[tuple[float, float]]]) -> pd.DataFrame:
+    """Piste synthétique : une liste de points (x, y) par image."""
+    data: dict[str, list[float]] = {"frame": list(range(len(xy_per_frame)))}
+    for j in range(len(xy_per_frame[0])):
+        data[f"p{j}_x_px"] = [frame[j][0] for frame in xy_per_frame]
+        data[f"p{j}_y_px"] = [frame[j][1] for frame in xy_per_frame]
+    return pd.DataFrame(data)
+
+
+def test_visible_frames_mask_counts_nan_and_zeros_as_missing():
+    nan = (np.nan, np.nan)
+    track = _track(
+        [
+            [(10, 20), (30, 40)],  # visible
+            [(10, 20), nan],  # moitié des points : visible
+            [nan, nan],  # absent
+            [(0, 0), (0, 0)],  # zéros écrits par Sports2D : absent
+        ]
+    )
+    assert list(visible_frames_mask(track)) == [True, True, False, False]
+
+
+def test_select_main_person_prefers_longest_track():
+    nan = (np.nan, np.nan)
+    passer = _track([[(5, 5)], [nan], [nan], [nan]])
+    athlete = _track([[nan], [(1, 1)], [(2, 2)], [(3, 3)]])
+    assert select_main_person([passer, athlete]) == 1
+
+
+def test_select_main_person_without_track_raises():
+    with pytest.raises(ValueError, match="Aucune piste"):
+        select_main_person([])

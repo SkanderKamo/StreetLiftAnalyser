@@ -21,7 +21,7 @@ import pandas as pd
 
 from streetlift.pose.angles import compute_joint_angles, estimate_chin
 from streetlift.pose.extract import find_sports2d_outputs, run_sports2d
-from streetlift.pose.keypoints import read_trc
+from streetlift.pose.keypoints import read_trc, select_main_person, visible_frames_mask
 
 DEFAULT_OUTPUT_DIR = Path("outputs")
 
@@ -44,7 +44,15 @@ def process_video(video_path: Path, output_root: Path, *, reuse: bool) -> Path:
     else:
         outputs = run_sports2d(video_path, sports2d_dir)
 
-    keypoints, angles = build_pose_tables(read_trc(outputs.keypoints_trc))
+    tracks = [read_trc(path) for path in outputs.keypoints_trc_files]
+    main = select_main_person(tracks)
+    visible_pct = 100 * visible_frames_mask(tracks[main]).mean()
+    print(
+        f"{video_path.name} : pratiquant = piste {main} sur {len(tracks)}, "
+        f"détecté sur {visible_pct:.0f} % des images"
+    )
+
+    keypoints, angles = build_pose_tables(tracks[main])
     keypoints.to_csv(output_dir / "keypoints.csv", index=False, float_format="%.2f")
     angles.to_csv(output_dir / "angles.csv", index=False, float_format="%.2f")
     if outputs.annotated_video is not None:

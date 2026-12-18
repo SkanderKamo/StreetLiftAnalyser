@@ -69,14 +69,16 @@ uv run streamlit run app/main.py               # démo (étape 8)
 uv run streetlift-pose data/samples/dip_01.mp4 data/samples/pullup_01.mp4
 ```
 
-Pour chaque vidéo, la commande lance Sports2D (une personne, la plus grande à
-l'image) et écrit dans `outputs/<nom>/` :
+Pour chaque vidéo, la commande lance Sports2D sur toutes les personnes
+visibles, retient comme pratiquant la piste présente sur le plus d'images
+(en salle, les passants et les pistes coupées sont plus brèves), puis écrit
+dans `outputs/<nom>/` :
 
 | Fichier | Contenu |
 | --- | --- |
 | `keypoints.csv` | points 2D par image, en pixels (`right_elbow_x_px`…), menton estimé compris |
 | `angles.csv` | coude, épaule et hanche, gauche et droite, en degrés (180° = tendu) |
-| `annotated.mp4` | la vidéo avec le squelette détecté, pour vérifier à l'œil |
+| `annotated.mp4` | la vidéo avec les squelettes détectés (toutes les personnes), pour vérifier à l'œil |
 | `sports2d/` | sorties brutes de Sports2D |
 
 `--reuse` recalcule les CSV à partir des sorties Sports2D existantes, sans
