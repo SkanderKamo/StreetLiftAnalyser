@@ -47,8 +47,13 @@ L'avancement détaillé est dans [PLAN.md](PLAN.md).
 Le projet utilise [uv](https://docs.astral.sh/uv/) et Python 3.12.
 
 ```bash
-uv sync
+uv sync                # analyse, tests
+uv sync --extra pose   # + extraction de pose (Sports2D, RTMPose, OpenCV)
 ```
+
+L'extraction de pose est une dépendance optionnelle, lourde : la CI et les
+tests ne l'installent pas. Au premier lancement, rtmlib télécharge les poids
+du modèle RTMPose.
 
 ## Commandes
 
@@ -57,6 +62,33 @@ uv run pytest                                  # tests
 uv run ruff check . && uv run ruff format .    # lint et format
 uv run streamlit run app/main.py               # démo (étape 8)
 ```
+
+## Extraction de pose
+
+```bash
+uv run streetlift-pose data/samples/dip_01.mp4 data/samples/pullup_01.mp4
+```
+
+Pour chaque vidéo, la commande lance Sports2D sur toutes les personnes
+visibles, retient comme pratiquant la piste présente sur le plus d'images
+(en salle, les passants et les pistes coupées sont plus brèves), puis écrit
+dans `outputs/<nom>/` :
+
+| Fichier | Contenu |
+| --- | --- |
+| `keypoints.csv` | points 2D par image, en pixels (`right_elbow_x_px`…), menton estimé compris |
+| `angles.csv` | coude, épaule et hanche, gauche et droite, en degrés (180° = tendu) |
+| `annotated.mp4` | la vidéo avec les squelettes détectés (toutes les personnes), pour vérifier à l'œil |
+| `sports2d/` | sorties brutes de Sports2D |
+
+`--reuse` recalcule les CSV à partir des sorties Sports2D existantes, sans
+relancer la pose. Les angles sont recalculés à partir des points plutôt que
+repris de Sports2D, pour suivre la convention du projet (180° = articulation
+tendue) et rester testables sans vidéo. Définitions et approximations (menton,
+oreille) : [knowledge/metrics.md](knowledge/metrics.md).
+
+Filmer de profil, caméra fixe à hauteur de poitrine, corps entier visible,
+barre comprise.
 
 ## Structure
 

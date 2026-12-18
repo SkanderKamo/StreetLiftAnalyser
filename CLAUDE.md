@@ -29,7 +29,8 @@ contraire.
 
 ## Commandes
 
-- Installer : `uv sync`
+- Installer : `uv sync` (ajouter `--extra pose` pour Sports2D)
+- Extraction de pose : `uv run streetlift-pose data/samples/<vidéo>.mp4`
 - Tests : `uv run pytest`
 - Lint et format : `uv run ruff check . && uv run ruff format .`
 - Démo : `uv run streamlit run app/main.py`

@@ -20,6 +20,29 @@ dev = [
     "ruff>=0.8",
 ]
 
+[project.scripts]
+streetlift-pose = "streetlift.pose.cli:main"
+
+[project.optional-dependencies]
+# Extraction de pose : lourd (RTMPose, onnxruntime, OpenCV), donc optionnel.
+pose = [
+    "sports2d>=0.8.35",
+]
+
+[tool.uv]
+# Pose2Sim (tiré par Sports2D) dépend d'OpenSim, inutile pour l'analyse 2D et
+# sans paquet pour macOS < 15 sur Apple Silicon. On l'écarte sur cette
+# plateforme ; Sports2D n'en a besoin que pour la cinématique OpenSim.
+override-dependencies = [
+    "opensim; sys_platform != 'darwin' or platform_machine != 'arm64'",
+]
+# Les paquets OpenCV 5.x pour macOS sont compilés sans FFmpeg : ils ne lisent
+# pas les MP4. La série 4.x l'inclut.
+constraint-dependencies = [
+    "opencv-python<5",
+    "opencv-contrib-python<5",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
