@@ -31,6 +31,7 @@ contraire.
 
 - Installer : `uv sync` (ajouter `--extra pose` pour Sports2D)
 - Extraction de pose : `uv run streetlift-pose data/samples/<vidéo>.mp4`
+- Répétitions et phases : `uv run streetlift-reps outputs/<vidéo>/angles.csv --exercise dip`
 - Tests : `uv run pytest`
 - Lint et format : `uv run ruff check . && uv run ruff format .`
 - Démo : `uv run streamlit run app/main.py`

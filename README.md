@@ -90,6 +90,27 @@ oreille) : [knowledge/metrics.md](knowledge/metrics.md).
 Filmer de profil, caméra fixe à hauteur de poitrine, corps entier visible,
 barre comprise.
 
+## Répétitions et phases
+
+```bash
+uv run streetlift-reps outputs/dip_01/angles.csv --exercise dip
+```
+
+La commande choisit le coude le mieux vu (le bras caché derrière le corps est
+bruité), lisse sa courbe, compte les répétitions et découpe chacune en phases
+(dip : verrouillage, descente, bas, montée ; traction : suspension, montée,
+haut, descente). Elle écrit à côté du fichier d'angles :
+
+| Fichier | Contenu |
+| --- | --- |
+| `phases.csv` | une ligne par image : angle du coude lissé, numéro de répétition, phase |
+| `reps.csv` | une ligne par répétition : instants clés, angles, amplitude, durée de chaque phase |
+
+Les flexions de mise en place et une dernière descente sans remontée (sortie
+des barres) ne sont pas comptées. Sur les deux séries de dips du
+propriétaire, le compte est exact (4 et 5 répétitions). Méthode et réglages :
+[knowledge/metrics.md](knowledge/metrics.md#répétitions-et-phases-étape-4).
+
 ## Structure
 
 ```
@@ -98,6 +119,7 @@ data/reference/   angles extraits des athlètes de référence
 src/streetlift/   pose, reps, rules, compare
 app/              démo Streamlit
 tests/            tests sur des séries d'angles synthétiques
+  data/           angles réels de deux séries du propriétaire (sans vidéo)
 ```
 
 ## Données et sources

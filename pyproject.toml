@@ -22,6 +22,7 @@ dev = [
 
 [project.scripts]
 streetlift-pose = "streetlift.pose.cli:main"
+streetlift-reps = "streetlift.reps.cli:main"
 
 [project.optional-dependencies]
 # Extraction de pose : lourd (RTMPose, onnxruntime, OpenCV), donc optionnel.
