@@ -8,6 +8,8 @@ from streetlift.pose.extract import (
     Sports2DOutputs,
     build_sports2d_config,
     find_sports2d_outputs,
+    needs_reencoding,
+    prepare_video,
 )
 
 
@@ -105,3 +107,31 @@ def test_main_writes_csv_files(tmp_path, monkeypatch, trc_text):
     # `--reuse` relit les sorties existantes sans relancer Sports2D.
     monkeypatch.setattr(cli, "run_sports2d", None)
     cli.main([str(tmp_path / "dip_01.mp4"), "-o", str(tmp_path / "outputs"), "--reuse"])
+
+
+@pytest.mark.parametrize(
+    ("declared", "readable", "expected"),
+    [(685, 681, True), (1180, 1180, False), (10, 12, False)],
+)
+def test_needs_reencoding(declared, readable, expected):
+    assert needs_reencoding(declared, readable) is expected
+
+
+def test_prepare_video_keeps_a_readable_video(tmp_path):
+    cv2 = pytest.importorskip("cv2")
+    np = pytest.importorskip("numpy")
+    video = tmp_path / "clip.mp4"
+    writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), 30, (32, 24))
+    for value in range(5):
+        writer.write(np.full((24, 32, 3), value * 40, dtype=np.uint8))
+    writer.release()
+    assert prepare_video(video, tmp_path / "work") == video
+    assert not (tmp_path / "work").exists()
+
+
+def test_prepare_video_without_frames_raises(tmp_path):
+    pytest.importorskip("cv2")
+    empty = tmp_path / "empty.mov"
+    empty.write_bytes(b"")
+    with pytest.raises(ValueError, match="Aucune image"):
+        prepare_video(empty, tmp_path / "work")

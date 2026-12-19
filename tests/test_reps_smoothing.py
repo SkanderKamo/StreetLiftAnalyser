@@ -23,6 +23,13 @@ def test_frame_rate_ignores_nan_times():
     assert frame_rate_hz(time_s) == pytest.approx(25.0)
 
 
+def test_frame_rate_with_times_rounded_to_the_hundredth():
+    # À 60 images/s, l'arrondi au centième fait alterner des pas de 0,01 et
+    # 0,02 s : le pas médian donnerait 50 images/s.
+    time_s = np.round(np.arange(600) / 60, 2)
+    assert frame_rate_hz(time_s) == pytest.approx(60.0, abs=0.1)
+
+
 def test_frame_rate_needs_two_times():
     with pytest.raises(ValueError, match="fréquence"):
         frame_rate_hz([0.0])

@@ -71,6 +71,12 @@ def test_summarize_reps():
     assert first["ascent_duration_s"] == pytest.approx(0.2)
 
 
+def test_summarize_reps_with_rounded_times_at_60_fps():
+    time_s = [round(i / 60, 2) for i in range(20)]
+    summary = summarize_reps([FIRST], time_s, Exercise.DIP)
+    assert summary.iloc[0]["lockout_duration_s"] == pytest.approx(2 / 60, rel=0.02)
+
+
 def test_summarize_pullups_uses_pullup_names():
     summary = summarize_reps([FIRST], [i / 10 for i in range(10)], Exercise.PULLUP)
     assert {"hang_duration_s", "top_duration_s"} <= set(summary.columns)

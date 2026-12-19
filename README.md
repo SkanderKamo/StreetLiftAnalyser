@@ -81,6 +81,10 @@ dans `outputs/<nom>/` :
 | `annotated.mp4` | la vidéo avec les squelettes détectés (toutes les personnes), pour vérifier à l'œil |
 | `sports2d/` | sorties brutes de Sports2D |
 
+Une vidéo qui annonce plus d'images qu'elle n'en contient (fréquent avec les
+`.mov` de téléphone et les captures d'écran) est d'abord réencodée en MP4
+dans `outputs/<nom>/sports2d/video/`, sinon Sports2D plante à la fin.
+
 `--reuse` recalcule les CSV à partir des sorties Sports2D existantes, sans
 relancer la pose. Les angles sont recalculés à partir des points plutôt que
 repris de Sports2D, pour suivre la convention du projet (180° = articulation
@@ -108,7 +112,8 @@ haut, descente). Elle écrit à côté du fichier d'angles :
 
 Les flexions de mise en place et une dernière descente sans remontée (sortie
 des barres) ne sont pas comptées. Sur les deux séries de dips du
-propriétaire, le compte est exact (4 et 5 répétitions). Méthode et réglages :
+propriétaire, le compte est exact (4 et 5 répétitions), comme sur deux
+vidéos de tractions (4 et 1). Méthode et réglages :
 [knowledge/metrics.md](knowledge/metrics.md#répétitions-et-phases-étape-4).
 
 ## Structure

@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from streetlift.csv_io import write_csv
 from streetlift.pose.angles import compute_joint_angles, estimate_chin
 from streetlift.pose.extract import find_sports2d_outputs, run_sports2d
 from streetlift.pose.keypoints import read_trc, select_main_person, visible_frames_mask
@@ -53,8 +54,8 @@ def process_video(video_path: Path, output_root: Path, *, reuse: bool) -> Path:
     )
 
     keypoints, angles = build_pose_tables(tracks[main])
-    keypoints.to_csv(output_dir / "keypoints.csv", index=False, float_format="%.2f")
-    angles.to_csv(output_dir / "angles.csv", index=False, float_format="%.2f")
+    write_csv(keypoints, output_dir / "keypoints.csv")
+    write_csv(angles, output_dir / "angles.csv")
     if outputs.annotated_video is not None:
         shutil.copyfile(outputs.annotated_video, output_dir / "annotated.mp4")
     return output_dir

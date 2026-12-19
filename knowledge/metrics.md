@@ -89,3 +89,8 @@ répétitions font 90 à 105° d'amplitude, les flexions de mise en place 45 à
 vraie répétition, mais de 31 à 40° quand le pratiquant descend puis quitte
 les barres. Une répétition comptée n'est pas forcément valide : le jugement
 est fait par `rules/` (étape 5).
+
+Vérification sur deux vidéos de tractions d'autres pratiquants, filmées de
+face (angles non versionnés, faute de source publiable) : 4 et 1 tractions
+attendues, 4 et 1 détectées, avec les mêmes réglages. L'amplitude au coude y
+est de 140 à 160° : le seuil de 60° laisse une large marge.
