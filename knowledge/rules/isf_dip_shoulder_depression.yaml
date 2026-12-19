@@ -7,15 +7,18 @@ description: >-
   En appui, les épaules sont abaissées, sans haussement vers les oreilles. Une
   position neutre ou en protraction est permise.
 measurement:
-  metric: ear_shoulder_gap_ratio
+  metric: head_shoulder_gap_ratio
   comparison: ">="
-  threshold: 0.25
+  threshold: 0.0
   unit: ratio
   tolerance_source: project
   rationale: >-
-    Le règlement ne donne pas de mesure. Seuil provisoire et volontairement
-    bas, à calibrer à l'étape 5 ; de profil, le haussement d'épaules se voit
-    mal, ce retour restera indicatif.
+    Le règlement ne donne pas de mesure, et l'oreille n'est pas détectée : on
+    mesure l'épaule sous le sommet de la tête estimé (point head). Sur les
+    deux séries de dips du propriétaire, épaules basses, cet écart varie de
+    0,06 à 0,51 bras d'une tenue à l'autre. Le seuil à 0 ne signale donc
+    qu'un haussement grossier (épaule au niveau du haut de la tête), et le
+    critère reste indicatif (advisory).
 source:
   id: isf-technical-rules-v6-1
   url: https://streetlifting.pro/legacy/uploads/isf-documents/isf-technical-rules-v6-1-en.pdf
@@ -24,3 +27,7 @@ source:
   accessed: 2026-12-09
 level: regle
 status: verifie
+advisory: true
+notes: >-
+  Critère indicatif : il ne compte pas dans le verdict. À revoir avec un
+  modèle de pose qui détecte les oreilles.
