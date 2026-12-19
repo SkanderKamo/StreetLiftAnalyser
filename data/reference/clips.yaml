@@ -1,0 +1,320 @@
+# Catalogue des clips de compétition des athlètes de référence (étape 6).
+#
+# Journal de recherche et métadonnées de source des futurs angles de
+# référence. Aucune vidéo n'est stockée dans le dépôt : le propriétaire
+# récupère lui-même chaque clip `retained` dans `data/raw/<id>.mp4` (dossier
+# hors Git), puis l'extraction ne garde que les angles et cette source.
+# Validé par `streetlift.compare.clips` (voir tests/test_compare_clips.py).
+#
+# Statuts :
+#   candidate  à vérifier, ou solution de secours faute de mieux
+#   retained   vérifié image par image : essai de compétition filmé de profil
+#   rejected   écarté, avec la raison
+#
+# Vérification des vues : planches de miniatures YouTube et lecture du
+# lecteur intégré, image par image. Sans téléchargement.
+# `start_s` et `end_s` : moment de l'essai dans la vidéo, en secondes.
+# `date` : date de l'essai ; à défaut, date de publication (dit dans `notes`).
+
+searched: 2026-12-19
+
+clips:
+  # --- Mathew Zlat -----------------------------------------------------------
+  - id: zlat_dip_2022_moscow_190
+    athlete: Mathew Zlat
+    exercise: dip
+    load_kg: 190
+    competition: Compétition officielle à Moscou (nom non indiqué dans la vidéo)
+    date: 2022-01-06
+    url: https://www.youtube.com/shorts/j9HrkgyodGg
+    start_s: 7.0
+    end_s: 14.8
+    view: profile
+    status: retained
+    notes: >-
+      Chaîne de l'athlète. Record du monde annoncé « in an official
+      competition ». Caméra fixe côté droit, légèrement en avant ; barres
+      horizontales dans l'image, corps entier visible, lest visible.
+      Date = publication (la date de la compétition n'est pas donnée).
+      Le Short enchaîne deux essais : 175 kg puis 190 kg.
+
+  - id: zlat_dip_2022_moscow_175
+    athlete: Mathew Zlat
+    exercise: dip
+    load_kg: 175
+    competition: Compétition officielle à Moscou (nom non indiqué dans la vidéo)
+    date: 2022-01-06
+    url: https://www.youtube.com/shorts/j9HrkgyodGg
+    start_s: 0.0
+    end_s: 6.5
+    view: profile
+    status: candidate
+    notes: >-
+      Même vidéo et même vue que zlat_dip_2022_moscow_190. Secours : le début
+      de l'essai est coupé (la vidéo commence athlète déjà en appui).
+
+  - id: zlat_pullup_2026_euros
+    athlete: Mathew Zlat
+    exercise: pullup
+    competition: Final Rep Euros 2026, Tremblay-en-France
+    date: 2026-10-02
+    url: https://www.youtube.com/watch?v=D-N0V04yUFU
+    start_s: 85
+    end_s: 140
+    view: front
+    status: rejected
+    reason: Filmé de face (caméra de la retransmission), montage avec coupes.
+    notes: >-
+      Résumé de l'athlète, record du monde du total All4. Charges des
+      tractions non lisibles sur les miniatures.
+
+  - id: zlat_dip_2026_euros
+    athlete: Mathew Zlat
+    exercise: dip
+    competition: Final Rep Euros 2026, Tremblay-en-France
+    date: 2026-10-02
+    url: https://www.youtube.com/watch?v=D-N0V04yUFU
+    start_s: 150
+    end_s: 202
+    view: three_quarter
+    status: rejected
+    reason: Trois-quarts avant, montage avec coupes et ralentis.
+    notes: Essais à 175 kg, puis 2e et 3e essais (le 3e à 195 kg, refusé).
+
+  - id: zlat_dip_2026_euros_stream
+    athlete: Mathew Zlat
+    exercise: dip
+    competition: Final Rep Euros 2026, Tremblay-en-France (retransmission officielle)
+    date: 2026-10-02
+    url: https://www.youtube.com/watch?v=qcLND3EmQ0E
+    view: front
+    status: rejected
+    reason: >-
+      Retransmission officielle à caméra fixe de face sur toute la session
+      (-52 kg femmes et -101 kg hommes) ; vaut pour les autres flux Final Rep
+      consultés.
+
+  - id: zlat_pullup_training_120
+    athlete: Mathew Zlat
+    exercise: pullup
+    load_kg: 120
+    competition: Entraînement (hors compétition)
+    url: https://www.youtube.com/shorts/R2IloMB4MhY
+    view: front
+    status: rejected
+    reason: Entraînement, pas un essai de compétition ; filmé de face.
+
+  - id: zlat_dip_training_201
+    athlete: Mathew Zlat
+    exercise: dip
+    load_kg: 201
+    competition: Entraînement (hors compétition)
+    url: https://www.youtube.com/shorts/0YxwJxBFNfo
+    view: three_quarter
+    status: rejected
+    reason: >-
+      Entraînement repris par une autre chaîne, avec le visage du commentateur
+      incrusté sur l'image.
+
+  # --- Pere Coll Fernandez ---------------------------------------------------
+  - id: coll_dip_2023_spain_165
+    athlete: Pere Coll Fernandez
+    exercise: dip
+    load_kg: 165
+    competition: Championnat d'Espagne de streetlifting 2023, Castellón de la Plana
+    date: 2023-06-17
+    url: https://www.youtube.com/shorts/OiyRnIEMpIs
+    start_s: 18.0
+    end_s: 28.0
+    view: profile
+    status: retained
+    notes: >-
+      Chaîne de l'athlète, 3e essai officiel (valide d'après la description).
+      Profil gauche, barres horizontales, caméra fixe un peu en hauteur.
+      L'arbitre au premier plan masque par moments les hanches et les jambes ;
+      haut du corps toujours visible. Date lue sur le titre du récapitulatif
+      jAlnOaaeikU. La même vidéo montre aussi 140 kg (0–7,5 s) et 155 kg
+      (7,8–17,5 s) sous le même angle.
+
+  - id: coll_dip_2023_spain_170
+    athlete: Pere Coll Fernandez
+    exercise: dip
+    load_kg: 170
+    competition: Championnat d'Espagne de streetlifting 2023, Castellón de la Plana
+    date: 2023-06-17
+    url: https://www.youtube.com/shorts/OiyRnIEMpIs
+    start_s: 28.2
+    end_s: 38.5
+    view: profile
+    status: candidate
+    notes: >-
+      Essai supplémentaire hors total (record), même angle que le 165 kg.
+      À partir de 39 s, second angle de trois-quarts arrière : ne garder que
+      28,2–38,5 s.
+
+  - id: coll_pullup_2023_spain_112_5
+    athlete: Pere Coll Fernandez
+    exercise: pullup
+    load_kg: 112.5
+    competition: Championnat d'Espagne de streetlifting 2023, Castellón de la Plana
+    date: 2023-06-17
+    url: https://www.youtube.com/shorts/4RIUtOvq-50
+    view: front
+    status: rejected
+    reason: Filmé de face, comme les tractions du récapitulatif jAlnOaaeikU.
+
+  - id: coll_pullup_2024_euros_116_25
+    athlete: Pere Coll Fernandez
+    exercise: pullup
+    load_kg: 116.25
+    competition: Championnat d'Europe de streetlifting 2024
+    url: https://www.youtube.com/watch?v=pmf7tuSVQhA
+    start_s: 380
+    end_s: 395
+    view: three_quarter
+    status: candidate
+    notes: >-
+      Documentaire GORNATION publié par l'athlète le 2024-12-21 (date de la
+      compétition non vérifiée). Trois-quarts avant, arbitres au premier plan.
+      Secours pour la traction faute de profil ; essais à 105 kg et
+      113,75 kg entre 350 et 380 s.
+
+  - id: coll_dip_2024_euros_186
+    athlete: Pere Coll Fernandez
+    exercise: dip
+    load_kg: 186
+    competition: Championnat d'Europe de streetlifting 2024
+    url: https://www.youtube.com/watch?v=pmf7tuSVQhA
+    start_s: 500
+    end_s: 515
+    view: front
+    status: rejected
+    reason: Filmé de face.
+    notes: Record du monde -87 kg annoncé ; essais à 170 et 182,5 kg à partir de 475 s.
+
+  - id: coll_pullup_2024_german_open_102_5
+    athlete: Pere Coll Fernandez
+    exercise: pullup
+    load_kg: 102.5
+    competition: Final Rep German Open Classifier 2024, Dessau
+    date: 2024-06-08
+    url: https://www.youtube.com/watch?v=0gAMKuPsQtg
+    start_s: 115
+    end_s: 182
+    view: front
+    status: rejected
+    reason: Filmé de face et de loin (caméra de la retransmission).
+
+  - id: coll_dip_2024_german_open_165
+    athlete: Pere Coll Fernandez
+    exercise: dip
+    load_kg: 165
+    competition: Final Rep German Open Classifier 2024, Dessau
+    date: 2024-06-08
+    url: https://www.youtube.com/watch?v=0gAMKuPsQtg
+    start_s: 185
+    end_s: 238
+    view: front
+    status: rejected
+    reason: Face et trois-quarts arrière, petite taille dans l'image.
+    notes: Le Short BGlZVQ6EnR8 (170 kg, même compétition) est aussi filmé de face.
+
+  # --- Dylan Baki Heurteux ---------------------------------------------------
+  - id: heurteux_pullup_2026_fnsl_92_5
+    athlete: Dylan Baki Heurteux
+    exercise: pullup
+    load_kg: 92.5
+    competition: Championnat de France FNSL Elite 2026
+    url: https://www.youtube.com/watch?v=3czN1_hotTQ
+    start_s: 414
+    end_s: 430
+    view: three_quarter
+    status: candidate
+    notes: >-
+      Vlog de l'athlète, publié vers juin 2026 (date de la compétition non
+      vérifiée). Trois-quarts avant depuis le public, plans coupés. Secours
+      pour la traction. Les échauffements (378–410 s) sont filmés de profil
+      mais ne sont pas des essais de compétition.
+
+  - id: heurteux_pullup_2026_fnsl_stream
+    athlete: Dylan Baki Heurteux
+    exercise: pullup
+    competition: Championnat de France FNSL Elite 2026 (retransmission officielle)
+    url: https://www.youtube.com/watch?v=JR_Uqpwrgk0
+    view: three_quarter
+    status: rejected
+    reason: >-
+      Caméras à l'épaule, de face ou de trois-quarts, sans plan de profil sur
+      la barre de traction (sondage toutes les 200 s entre 4500 et 8100 s).
+    notes: Session -80, -101 et -94 kg ; concerne aussi Théo Goutte-Toquet.
+
+  - id: heurteux_pullup_2022_worlds
+    athlete: Dylan Baki Heurteux
+    exercise: pullup
+    competition: Championnat du monde de streetlifting 2022, Berlin
+    url: https://www.youtube.com/watch?v=ns7fsPAW00E
+    start_s: 350
+    end_s: 392
+    view: three_quarter
+    status: rejected
+    reason: Film monté (plans courts, ralentis), angles bas de trois-quarts.
+
+  - id: heurteux_dip_2022_worlds_162_5
+    athlete: Dylan Baki Heurteux
+    exercise: dip
+    load_kg: 162.5
+    competition: Championnat du monde de streetlifting 2022, Berlin
+    url: https://www.youtube.com/watch?v=ns7fsPAW00E
+    start_s: 516
+    end_s: 530
+    view: three_quarter
+    status: rejected
+    reason: Trois-quarts avant en contre-plongée, plans coupés.
+    notes: Essai à 157,5 kg vers 501–511 s, même type d'image.
+
+  # --- Théo Goutte-Toquet ----------------------------------------------------
+  - id: goutte_toquet_dip_2026_190_25
+    athlete: Théo Goutte-Toquet
+    exercise: dip
+    load_kg: 190.25
+    competition: Final Rep Euros 2026 (probable, d'après le décor ; non confirmé)
+    url: https://www.youtube.com/shorts/z6gyCgadYcQ
+    start_s: 2.2
+    end_s: 10.5
+    view: front
+    status: rejected
+    reason: Filmé de face ; la fin (11,8–15,5 s) est un plan arrière depuis le public.
+    notes: Chaîne MPDS (équipementier), record du monde annoncé.
+
+  # --- Tom Berthier ----------------------------------------------------------
+  - id: berthier_dip_2023_fnsl_150
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 150
+    competition: Championnat de France FNSL (-87 kg), publié le 2023-11-23
+    url: https://www.youtube.com/shorts/lkguFKry7oQ
+    start_s: 2.0
+    end_s: 17.0
+    view: three_quarter
+    status: rejected
+    reason: Trois-quarts arrière, athlète petit et en partie caché.
+
+  - id: berthier_dip_fnsl_160
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 160
+    competition: Championnat de France FNSL (-94 kg)
+    url: https://www.youtube.com/shorts/4ndWg-8Vk0o
+    view: three_quarter
+    status: rejected
+    reason: Filmé depuis le public, de dos ; vérifié sur trois miniatures seulement.
+
+  - id: berthier_dip_training_160
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 160
+    competition: Entraînement (hors compétition)
+    url: https://www.youtube.com/shorts/XBVZHPT44ig
+    view: three_quarter
+    status: rejected
+    reason: Entraînement, trois-quarts arrière.

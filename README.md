@@ -116,6 +116,29 @@ propriétaire, le compte est exact (4 et 5 répétitions), comme sur deux
 vidéos de tractions (4 et 1). Méthode et réglages :
 [knowledge/metrics.md](knowledge/metrics.md#répétitions-et-phases-étape-4).
 
+## Données de référence
+
+Les angles des athlètes de référence viennent d'essais de compétition filmés
+de profil. Les rôles sont partagés ainsi :
+
+1. **Recherche, par l'outil.** Les clips publics (chaînes des fédérations,
+   des compétitions et des athlètes) sont cherchés et triés selon la vue.
+   Chaque clip examiné est noté dans
+   [data/reference/clips.yaml](data/reference/clips.yaml) : athlète,
+   mouvement, charge, compétition, date, URL, moment de l'essai, vue et
+   statut (`candidate`, `retained`, `rejected` avec la raison). Le fichier
+   est validé par `streetlift.compare.clips`.
+2. **Récupération, par le propriétaire.** Aucune vidéo n'est téléchargée par
+   l'outil ni stockée dans le dépôt. Le propriétaire récupère lui-même chaque
+   clip `retained` dans `data/raw/<id>.mp4` (dossier hors Git).
+3. **Extraction.** La pose est extraite de ce fichier local ; on ne versionne
+   que les angles, avec la source tirée de `clips.yaml`.
+
+Recherche du 19 décembre 2026 : deux dips de profil retenus (Mathew Zlat à
+190 kg, Pere Coll Fernandez à 165 kg). Les tractions de compétition trouvées
+sont toutes filmées de face ou de trois-quarts : la caméra des
+retransmissions est placée face à la barre.
+
 ## Structure
 
 ```
