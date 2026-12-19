@@ -10,7 +10,7 @@ from streetlift.reps.segmentation import Rep, RepDetectionSettings, detect_reps
 from streetlift.reps.smoothing import (
     frame_rate_hz,
     select_visible_side,
-    smooth_angle_deg,
+    smooth_curve,
 )
 from streetlift.rules.knowledge import Exercise
 
@@ -44,7 +44,7 @@ def analyze_reps(
     time_s = angles["time_s"].to_numpy(dtype=float)
     fps_hz = frame_rate_hz(time_s)
     side = select_visible_side(angles, "elbow")
-    elbow_deg = smooth_angle_deg(
+    elbow_deg = smooth_curve(
         angles[f"{side}_elbow_angle_deg"].to_numpy(dtype=float), fps_hz
     )
     reps = detect_reps(elbow_deg, fps_hz, settings)

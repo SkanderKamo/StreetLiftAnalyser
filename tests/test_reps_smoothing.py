@@ -8,7 +8,7 @@ from streetlift.reps.smoothing import (
     frame_rate_hz,
     roughness_deg,
     select_visible_side,
-    smooth_angle_deg,
+    smooth_curve,
 )
 
 
@@ -47,7 +47,7 @@ def test_finite_segments_all_nan_or_empty():
 
 def test_smoothing_keeps_shape_of_a_rep():
     curve = rep_set(n_reps=2)
-    smoothed = smooth_angle_deg(curve, FPS_HZ)
+    smoothed = smooth_curve(curve, FPS_HZ)
     # Les plateaux en haut et en bas sont conservés à quelques degrés près.
     assert smoothed.max() == pytest.approx(curve.max(), abs=2)
     assert smoothed.min() == pytest.approx(curve.min(), abs=2)
@@ -57,20 +57,20 @@ def test_smoothing_removes_noise():
     rng = np.random.default_rng(0)
     clean = rep_set(n_reps=2)
     noisy = clean + rng.normal(0, 5, clean.size)
-    smoothed = smooth_angle_deg(noisy, FPS_HZ)
+    smoothed = smooth_curve(noisy, FPS_HZ)
     assert np.abs(smoothed - clean).mean() < np.abs(noisy - clean).mean() / 2
 
 
 def test_smoothing_removes_isolated_spike():
     curve = np.full(90, 170.0)
     curve[45:47] = 10.0  # deux images aberrantes
-    smoothed = smooth_angle_deg(curve, FPS_HZ)
+    smoothed = smooth_curve(curve, FPS_HZ)
     assert smoothed.min() > 160
 
 
 def test_smoothing_keeps_gaps_and_does_not_bridge_them():
     curve = np.concatenate([np.full(60, 170.0), np.full(30, np.nan), np.full(60, 90.0)])
-    smoothed = smooth_angle_deg(curve, FPS_HZ)
+    smoothed = smooth_curve(curve, FPS_HZ)
     assert np.isnan(smoothed[60:90]).all()
     # Sans lissage à travers le trou, chaque côté garde sa valeur.
     assert smoothed[:60] == pytest.approx(170.0)
@@ -79,14 +79,14 @@ def test_smoothing_keeps_gaps_and_does_not_bridge_them():
 
 def test_smoothing_short_segment_is_only_despiked():
     curve = np.array([np.nan, 100.0, 101.0, 102.0, np.nan])
-    smoothed = smooth_angle_deg(curve, FPS_HZ)
+    smoothed = smooth_curve(curve, FPS_HZ)
     assert np.isfinite(smoothed[1:4]).all()
     assert np.isnan(smoothed[[0, 4]]).all()
 
 
 def test_smoothing_rejects_cutoff_above_nyquist():
     with pytest.raises(ValueError, match="coupure"):
-        smooth_angle_deg(np.ones(50), FPS_HZ, cutoff_hz=20)
+        smooth_curve(np.ones(50), FPS_HZ, cutoff_hz=20)
 
 
 def test_roughness_is_zero_on_a_line_and_grows_with_noise():

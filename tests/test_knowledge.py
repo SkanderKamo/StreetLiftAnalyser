@@ -229,6 +229,11 @@ def test_measurement_accepts(comparison: str, value: float, expected: bool) -> N
     assert measurement.accepts(value) is expected
 
 
+def test_criterion_is_not_advisory_by_default() -> None:
+    assert parse_criterion(VALID_DATA).advisory is False
+    assert parse_criterion(with_changes(advisory=True)).advisory is True
+
+
 # --- Lecture des fichiers ----------------------------------------------------
 
 

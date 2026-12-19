@@ -9,7 +9,7 @@ from streetlift.reps.segmentation import (
     RepDetectionSettings,
     detect_reps,
 )
-from streetlift.reps.smoothing import smooth_angle_deg
+from streetlift.reps.smoothing import smooth_curve
 from streetlift.rules.knowledge import Exercise
 
 
@@ -25,7 +25,7 @@ def test_counts_clean_reps(n_reps):
 def test_counts_noisy_reps_after_smoothing():
     rng = np.random.default_rng(0)
     curve = rep_set(5) + rng.normal(0, 4, rep_set(5).size)
-    assert len(detect_reps(smooth_angle_deg(curve, FPS_HZ), FPS_HZ)) == 5
+    assert len(detect_reps(smooth_curve(curve, FPS_HZ), FPS_HZ)) == 5
 
 
 def test_phase_boundaries_of_a_clean_rep():
