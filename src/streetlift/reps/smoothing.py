@@ -24,12 +24,17 @@ LOWPASS_ORDER: Final = 2
 
 
 def frame_rate_hz(time_s: pd.Series | np.ndarray) -> float:
-    """Estime la fréquence d'images à partir des instants de chaque image."""
-    steps = np.diff(np.asarray(time_s, dtype=float))
-    steps = steps[np.isfinite(steps) & (steps > 0)]
-    if steps.size == 0:
+    """Estime la fréquence d'images à partir des instants de chaque image.
+
+    On divise le nombre d'images par la durée totale plutôt que de prendre le
+    pas médian : des instants arrondis (au centième à 60 images/s, par
+    exemple) feraient alterner les pas et fausseraient la médiane.
+    """
+    times = np.asarray(time_s, dtype=float)
+    frames = np.flatnonzero(np.isfinite(times))
+    if frames.size < 2 or times[frames[-1]] <= times[frames[0]]:
         raise ValueError("Impossible d'estimer la fréquence : moins de deux instants.")
-    return float(1.0 / np.median(steps))
+    return float((frames[-1] - frames[0]) / (times[frames[-1]] - times[frames[0]]))
 
 
 def finite_segments(values: np.ndarray) -> list[slice]:

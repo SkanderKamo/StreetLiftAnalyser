@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from streetlift.csv_io import write_csv
 from streetlift.reps.analysis import RepAnalysis, analyze_reps
 from streetlift.rules.knowledge import Exercise
 
@@ -41,8 +42,8 @@ def process_angles_file(angles_path: Path, exercise: Exercise) -> RepAnalysis:
     angles_path = Path(angles_path)
     analysis = analyze_reps(pd.read_csv(angles_path), exercise)
     output_dir = angles_path.parent
-    analysis.frames.to_csv(output_dir / "phases.csv", index=False, float_format="%.2f")
-    analysis.summary.to_csv(output_dir / "reps.csv", index=False, float_format="%.3f")
+    write_csv(analysis.frames, output_dir / "phases.csv")
+    write_csv(analysis.summary, output_dir / "reps.csv")
     return analysis
 
 

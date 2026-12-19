@@ -99,6 +99,56 @@ def find_sports2d_outputs(output_dir: Path) -> Sports2DOutputs:
     )
 
 
+def needs_reencoding(declared_frames: int, readable_frames: int) -> bool:
+    """Dit si une vidéo annonce plus d'images qu'OpenCV ne peut en lire.
+
+    Fréquent avec les `.mov` de téléphone ou les captures d'écran (fréquence
+    d'images variable) : Sports2D lit alors toute la vidéo, puis plante en
+    dessinant la vidéo annotée sur une image manquante.
+    """
+    return readable_frames < declared_frames
+
+
+def prepare_video(video_path: Path, work_dir: Path) -> Path:
+    """Renvoie une vidéo lisible jusqu'au bout par Sports2D.
+
+    Si la vidéo annonce plus d'images qu'elle n'en contient, ses images
+    lisibles sont réécrites en MP4 à fréquence constante dans `work_dir`,
+    sous le même nom de base. Sinon, la vidéo d'origine est renvoyée.
+    """
+    import cv2
+
+    capture = cv2.VideoCapture(str(video_path))
+    declared = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
+    fps = capture.get(cv2.CAP_PROP_FPS)
+    frames = []
+    while True:
+        ok, frame = capture.read()
+        if not ok:
+            break
+        frames.append(frame)
+    capture.release()
+    if not frames:
+        raise ValueError(f"Aucune image lisible dans {video_path}.")
+    if not needs_reencoding(declared, len(frames)):
+        return video_path
+
+    work_dir.mkdir(parents=True, exist_ok=True)
+    output_path = work_dir / f"{video_path.stem}.mp4"
+    height, width = frames[0].shape[:2]
+    writer = cv2.VideoWriter(
+        str(output_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (width, height)
+    )
+    for frame in frames:
+        writer.write(frame)
+    writer.release()
+    print(
+        f"{video_path.name} : {declared} images annoncées, {len(frames)} lisibles ; "
+        f"réencodée dans {output_path}"
+    )
+    return output_path
+
+
 def run_sports2d(video_path: Path, result_dir: Path) -> Sports2DOutputs:
     """Lance Sports2D sur une vidéo et renvoie les chemins de ses sorties.
 
@@ -114,5 +164,6 @@ def run_sports2d(video_path: Path, result_dir: Path) -> Sports2DOutputs:
     video_path = Path(video_path)
     if not video_path.is_file():
         raise FileNotFoundError(f"Vidéo introuvable : {video_path}")
+    video_path = prepare_video(video_path, Path(result_dir) / "video")
     Sports2D.process(build_sports2d_config(video_path, result_dir))
     return find_sports2d_outputs(Path(result_dir) / f"{video_path.stem}_Sports2D")

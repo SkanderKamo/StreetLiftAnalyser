@@ -155,3 +155,14 @@ def test_counts_pullups():
     # Traction : suspension à 170°, menton à la barre vers 60°.
     curve = rep_set(4, top_deg=170.0, bottom_deg=60.0, pause_s=0.1)
     assert len(detect_reps(curve, FPS_HZ)) == 4
+
+
+def test_counts_pullups_with_long_hang_and_hold_at_the_bar():
+    # Comme sur les vidéos de référence : 4 s de suspension, puis une 1ʳᵉ
+    # traction tenue 1 s menton à la barre, puis trois tractions enchaînées.
+    first = rep_steps(top_deg=178.0, bottom_deg=20.0, hold_s=4.0, pause_s=1.0)
+    chained = rep_steps(top_deg=178.0, bottom_deg=20.0, hold_s=0.2, pause_s=0.1)
+    curve = build_curve([*first, *chained, *chained, *chained, (0.5, 178.0)])
+    reps = detect_reps(curve, FPS_HZ)
+    assert len(reps) == 4
+    assert reps[0].flexed_end - reps[0].flexed_start >= _frame(0.9)

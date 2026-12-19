@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 
 from streetlift.reps.segmentation import PHASE_LABELS, ElbowPhase, Rep
+from streetlift.reps.smoothing import frame_rate_hz
 from streetlift.rules.knowledge import Exercise
 
 
@@ -52,7 +53,7 @@ def summarize_reps(
     d'après l'exercice, par exemple `descent_duration_s` pour le dip.
     """
     time_s = np.asarray(time_s, dtype=float)
-    frame_s = float(np.median(np.diff(time_s))) if time_s.size > 1 else 0.0
+    frame_s = 1.0 / frame_rate_hz(time_s) if time_s.size > 1 else 0.0
     labels = PHASE_LABELS[exercise]
     rows = []
     for number, rep in enumerate(reps, start=1):
