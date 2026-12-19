@@ -25,8 +25,8 @@ def judge_sample(file_name: str, federation: Federation, criteria=None):
     [("dip_01_keypoints.csv", 4), ("dip_02_keypoints.csv", 5)],
 )
 def test_real_dips_are_valid(file_name, expected_reps, federation) -> None:
-    # Verdict figé à l'étape 5 : toutes les répétitions descendent assez bas
-    # et se verrouillent (marges dans knowledge/metrics.md).
+    # Le propriétaire a confirmé à l'œil que les 9 répétitions sont valides
+    # (marges dans knowledge/metrics.md).
     verdicts = judge_sample(file_name, federation)
     assert [v.verdict for v in verdicts] == [Verdict.VALID] * expected_reps
     assert not any(v.warnings for v in verdicts)

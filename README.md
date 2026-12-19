@@ -142,7 +142,7 @@ vérification. `verdicts.csv`, écrit dans le dossier, donne une ligne par
 répétition, critère et tenue.
 
 Sur les deux séries de dips du propriétaire, les 9 répétitions sont jugées
-valides pour les deux fédérations. Le critère « épaules
+valides pour les deux fédérations, ce que confirme le visionnage. Le critère « épaules
 basses » de l'ISF reste un simple avertissement : sans oreille détectée, sa
 mesure est trop instable pour refuser une répétition. Calibrage détaillé :
 [knowledge/metrics.md](knowledge/metrics.md#moteur-de-règles-étape-5).

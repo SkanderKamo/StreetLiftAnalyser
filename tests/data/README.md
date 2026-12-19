@@ -9,7 +9,7 @@ vidéo n'est versionnée : seules ces colonnes sont gardées.
   règlement : épaule, coude, poignet et hanche des deux côtés, sommet de la
   tête (`head`), nez et cou.
 
-| Vidéo source | Répétitions (à l'œil) | Verdict du moteur (étape 5) |
+| Vidéo source | Répétitions (à l'œil) | Verdict (moteur et œil) |
 | --- | --- | --- |
 | `data/samples/dip_01.mp4` | 4 | toutes valides |
 | `data/samples/dip_02.mp4` | 5 | toutes valides |
@@ -21,5 +21,5 @@ d'une sortie des barres, pic aberrant et trou de détection en fin de
 
 `tests/test_reps_samples.py` vérifie que `streetlift.reps` retrouve le bon
 nombre de répétitions, `tests/test_rules_samples.py` que `streetlift.rules`
-les juge toutes valides (verdict figé, à confirmer à l'œil), et qu'un seuil de profondeur plus strict sépare
+les juge toutes valides, comme le propriétaire à l'œil, et qu'un seuil de profondeur plus strict sépare
 les deux séries (dip_01 descend moins bas).

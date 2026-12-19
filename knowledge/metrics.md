@@ -136,7 +136,8 @@ Calibrage sur les deux dips du propriétaire (`tests/data/`) :
 | verrouillage du coude (ISF, WSF) | 171,4 à 175,8° | 169,4 à 178,0° | ≥ 165° |
 | `isf_dip_shoulder_depression`, écart tête-épaule | 0,25 à 0,51 bras | 0,06 à 0,49 bras | ≥ 0 (indicatif) |
 
-Les 9 répétitions sont jugées valides pour les deux fédérations. La première
+Les 9 répétitions sont jugées valides pour les deux fédérations, comme le
+propriétaire l'a confirmé à l'œil. La première
 série descend juste assez pour l'ISF : sa marge (0,06 bras, environ 2 cm)
 est du même ordre que l'erreur de la pose.
 
