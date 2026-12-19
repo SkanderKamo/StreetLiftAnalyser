@@ -46,23 +46,24 @@ def finite_segments(values: np.ndarray) -> list[slice]:
     return [slice(int(a), int(b)) for a, b in zip(starts, stops, strict=True)]
 
 
-def smooth_angle_deg(
-    angle_deg: np.ndarray,
+def smooth_curve(
+    values: np.ndarray,
     fps_hz: float,
     *,
     cutoff_hz: float = LOWPASS_CUTOFF_HZ,
     despike_window_s: float = DESPIKE_WINDOW_S,
 ) -> np.ndarray:
-    """Lisse une courbe d'angle : filtre médian, puis passe-bas sans déphasage.
+    """Lisse une courbe : filtre médian, puis passe-bas sans déphasage.
 
-    Les NaN restent NaN. Un morceau trop court pour le passe-bas n'a que le
-    filtre médian.
+    Sert aux angles comme aux autres mesures image par image (ratios des
+    critères de règlement). Les NaN restent NaN. Un morceau trop court pour
+    le passe-bas n'a que le filtre médian.
     """
     if not 0 < cutoff_hz < fps_hz / 2:
         raise ValueError(
             f"Fréquence de coupure {cutoff_hz} Hz hors de ]0, {fps_hz / 2}[ Hz."
         )
-    raw = np.asarray(angle_deg, dtype=float)
+    raw = np.asarray(values, dtype=float)
     smoothed = np.full_like(raw, np.nan)
     window = max(1, round(despike_window_s * fps_hz)) | 1  # longueur impaire
     b, a = butter(LOWPASS_ORDER, cutoff_hz / (fps_hz / 2))

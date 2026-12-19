@@ -89,7 +89,7 @@ dans `outputs/<nom>/sports2d/video/`, sinon Sports2D plante à la fin.
 relancer la pose. Les angles sont recalculés à partir des points plutôt que
 repris de Sports2D, pour suivre la convention du projet (180° = articulation
 tendue) et rester testables sans vidéo. Définitions et approximations (menton,
-oreille) : [knowledge/metrics.md](knowledge/metrics.md).
+tête) : [knowledge/metrics.md](knowledge/metrics.md).
 
 Filmer de profil, caméra fixe à hauteur de poitrine, corps entier visible,
 barre comprise.
@@ -116,6 +116,37 @@ propriétaire, le compte est exact (4 et 5 répétitions), comme sur deux
 vidéos de tractions (4 et 1). Méthode et réglages :
 [knowledge/metrics.md](knowledge/metrics.md#répétitions-et-phases-étape-4).
 
+## Validité des répétitions
+
+```bash
+uv run streetlift-judge outputs/dip_01 --exercise dip --federation ISF
+```
+
+La commande découpe la série, puis juge chaque répétition selon les critères
+de [knowledge/rules/](knowledge/rules/) de la fédération choisie (WSF et ISF
+par défaut) : profondeur, verrouillage, menton au-dessus de la barre… Chaque
+critère est vérifié sur la bonne tenue (point bas, tenue de départ, tenue
+finale), sur la meilleure valeur tenue au moins 0,1 s.
+
+```
+outputs/dip_01 — ISF : 4 répétition(s)
+  1 : valide
+  ...
+```
+
+Une répétition est `valide`, `refusée` (avec la raison, par exemple
+« bas du dip : épaule sous le coude -0,04 bras, non conforme (seuil ≥ 0
+bras) ») ou `indéterminée` si un point n'a pas été détecté. Chaque raison
+cite la section du règlement, le niveau de la source et son état de
+vérification. `verdicts.csv`, écrit dans le dossier, donne une ligne par
+répétition, critère et tenue.
+
+Sur les deux séries de dips du propriétaire, les 9 répétitions sont jugées
+valides pour les deux fédérations. Le critère « épaules
+basses » de l'ISF reste un simple avertissement : sans oreille détectée, sa
+mesure est trop instable pour refuser une répétition. Calibrage détaillé :
+[knowledge/metrics.md](knowledge/metrics.md#moteur-de-règles-étape-5).
+
 ## Structure
 
 ```
@@ -124,7 +155,7 @@ data/reference/   angles extraits des athlètes de référence
 src/streetlift/   pose, reps, rules, compare
 app/              démo Streamlit
 tests/            tests sur des séries d'angles synthétiques
-  data/           angles réels de deux séries du propriétaire (sans vidéo)
+  data/           angles et points réels de deux séries du propriétaire (sans vidéo)
 ```
 
 ## Données et sources

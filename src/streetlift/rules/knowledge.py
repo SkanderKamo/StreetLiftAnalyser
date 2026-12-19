@@ -132,7 +132,12 @@ class SourceRef(_Frozen):
 
 
 class RuleCriterion(_Frozen):
-    """Critère de validité d'une répétition, tiré d'un règlement."""
+    """Critère de validité d'une répétition, tiré d'un règlement.
+
+    Un critère `advisory` est vérifié et affiché comme avertissement, mais ne
+    compte pas dans le verdict : sa mesure n'est pas assez fiable pour
+    refuser une répétition.
+    """
 
     id: str = Field(pattern=r"^(wsf|isf)_(dip|pullup)_[a-z_]+$")
     exercise: Exercise
@@ -144,6 +149,7 @@ class RuleCriterion(_Frozen):
     source: SourceRef
     level: ConfidenceLevel
     status: Status
+    advisory: bool = False
     notes: str | None = None
 
     @model_validator(mode="after")
