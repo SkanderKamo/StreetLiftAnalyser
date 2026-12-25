@@ -1,0 +1,2 @@
+rep,start_frame,lowest_frame,end_frame,start_s,lowest_s,end_s,top_elbow_angle_deg,lowest_elbow_angle_deg,amplitude_deg,lockout_duration_s,descent_duration_s,bottom_duration_s,ascent_duration_s
+1,74,717,966,1.2333,11.95,16.1,178.93,73.9,105.03,9.8667,0.65,0.55,0.7333

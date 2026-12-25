@@ -1,0 +1,36 @@
+clip:
+  id: coll_dip_2023_spain_165
+  athlete: Pere Coll Fernandez
+  exercise: dip
+  load_kg: 165.0
+  competition: Championnat d'Espagne de streetlifting 2023, Castellón de la Plana
+  date: '2023-06-17'
+  url: https://www.youtube.com/shorts/OiyRnIEMpIs
+  start_s: 18.5
+  end_s: 27.8
+  view: profile
+  status: retained
+  notes: Chaîne de l'athlète, 3e essai officiel (valide d'après la description). Profil gauche,
+    barres horizontales, caméra fixe un peu en hauteur. L'arbitre au premier plan masque par
+    moments les hanches et les jambes ; haut du corps toujours visible. Date lue sur le titre
+    du récapitulatif jAlnOaaeikU. La même vidéo montre aussi 140 kg (0–7,5 s) et 155 kg (7,8–17,5
+    s) sous le même angle. Fondus enchaînés vers 18,3 s et 27,95 s (mesurés le 25/12), exclus
+    de la fenêtre.
+extraction:
+  extracted: '2026-12-25'
+  offset_s: 1.0
+  track: 0
+  n_tracks: 33
+  visible_ratio: 1.0
+  side: left
+  fps_hz: 59.0
+  n_frames: 549
+  n_reps: 1
+  verdicts:
+    WSF:
+    - refused
+    ISF:
+    - refused
+  problems:
+  - 'WSF : répétition 1 refused'
+  - 'ISF : répétition 1 refused'

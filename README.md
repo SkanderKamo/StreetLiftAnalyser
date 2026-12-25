@@ -161,14 +161,74 @@ de profil. Les rôles sont partagés ainsi :
    est validé par `streetlift.compare.clips`.
 2. **Récupération, par le propriétaire.** Aucune vidéo n'est téléchargée par
    l'outil ni stockée dans le dépôt. Le propriétaire récupère lui-même chaque
-   clip `retained` dans `data/raw/<id>.mp4` (dossier hors Git).
+   clip `retained` dans `data/raw/<id>.mp4` (dossier hors Git) : la vidéo
+   entière, ou un extrait autour de l'essai pour une longue retransmission.
 3. **Extraction.** La pose est extraite de ce fichier local ; on ne versionne
-   que les angles, avec la source tirée de `clips.yaml`.
+   que des tableaux de nombres, avec la source tirée de `clips.yaml`.
 
-Recherche du 19 décembre 2026 : deux dips de profil retenus (Mathew Zlat à
-190 kg, Pere Coll Fernandez à 165 kg). Les tractions de compétition trouvées
-sont toutes filmées de face ou de trois-quarts : la caméra des
-retransmissions est placée face à la barre.
+```bash
+uv run streetlift-reference zlat_dip_2022_moscow_190     # vidéo entière
+uv run streetlift-reference berthier_dip_2023_fnsl_145 \
+    --video data/raw/berthier_dip_2023_fnsl_145.mov --offset-s 11957.6
+```
+
+`--offset-s` est l'instant de la vidéo source où commence l'extrait local ;
+`--video` désigne un autre fichier que `data/raw/<id>.mp4` (un autre format,
+ou un extrait qui contient les essais de deux athlètes). L'offset d'un
+enregistrement d'écran se retrouve sur l'horloge du lecteur ou sur un
+changement de plan, mesuré dans l'extrait et dans la vidéo source. La commande isole
+l'athlète, coupe la fenêtre de l'essai, la découpe en phases et la juge,
+puis écrit dans `data/reference/<id>/` :
+
+| Fichier | Contenu |
+| --- | --- |
+| `keypoints.csv` | points utiles aux angles et aux critères, en pixels, temps remis à 0 au début de l'essai |
+| `angles.csv`, `phases.csv`, `reps.csv`, `verdicts.csv` | comme `streetlift-pose`, `streetlift-reps` et `streetlift-judge` |
+| `source.yaml` | le clip du catalogue (URL, compétition, date, charge, moment) et l'extraction : piste retenue, côté, images/s, verdicts, problèmes |
+
+En compétition, arbitres, chargeurs et public restent dans l'image : la
+piste la plus longue n'est pas forcément celle de l'athlète. Parmi les
+personnes détectées sur au moins la moitié de l'essai et dont la silhouette
+atteint 60 % de la plus grande, on prend celle dont le coude bouge le plus.
+Le filtre de taille écarte le public du fond, dont les coudes, petits et
+bruités, simulent de grandes amplitudes ; l'arbitre au premier plan, grand
+mais immobile, perd sur l'amplitude. Les trous de détection de 0,35 s au
+plus sont comblés par interpolation : à 60 images/s, la limite de Sports2D
+(10 images) laissait au point bas des trous qui coupaient la répétition. Un essai de compétition est une seule répétition,
+validée par les arbitres ; une autre détection ou un autre verdict est noté
+dans `problems` et signale une erreur de piste, de fenêtre ou de pose à
+vérifier sur la vidéo annotée (`outputs/reference/<id>/annotated.mp4`).
+
+Recherche du 19 décembre 2026 : cinq dips de compétition filmés de profil
+retenus, un par athlète. Trois viennent des retransmissions officielles de
+la FNSL, dont la caméra des dips est placée de côté. Les tractions de
+compétition trouvées sont toutes filmées de face ou de trois-quarts : la
+caméra est placée face à la barre.
+
+Extraction du 25 décembre 2026 : trois essais découpés en phases.
+
+| Athlète | Essai | Coude haut → bas | Descente | Remontée | Moteur (WSF / ISF) |
+| --- | --- | --- | --- | --- | --- |
+| Mathew Zlat | 190 kg, Moscou 2022 | 170° → 76° | 0,90 s | 2,38 s | valide / valide |
+| Pere Coll Fernandez | 165 kg, championnat d'Espagne 2023 | 171° → 73° | 0,90 s | 1,19 s | refusée / refusée |
+| Tom Berthier | 145 kg, championnat FNSL 2023 | 179° → 74° | 0,65 s | 0,73 s | valide / valide |
+
+- Coll Fernandez : essai validé par les arbitres, refusé par le moteur sur
+  le seul verrouillage final, mesuré à 164,9° pour un seuil de 165°. Le
+  coude plafonne entre 160 et 165° après la remontée, contre 170° au départ ;
+  la caméra est un peu en hauteur et l'avant-bras est en partie masqué. Le
+  désaccord est gardé dans `source.yaml` (`problems`) plutôt que d'ajuster
+  le seuil sur un seul essai.
+- Dylan Baki Heurteux (180 kg) : écarté après extraction. La réalisation
+  passe sur la caméra de profil pendant la descente : l'appui du départ
+  n'est filmé que de face et la répétition ne peut pas être découpée.
+- Théo Goutte-Toquet (183 kg) : pas encore extrait, l'extrait récupéré ne
+  contenait que l'essai de Heurteux.
+
+`tests/test_reference_data.py` vérifie sur ces données que chaque dossier
+correspond à un clip retenu du catalogue, contient une seule répétition avec
+ses quatre phases, qu'au moins trois athlètes sont couverts et qu'aucune
+vidéo n'est présente.
 
 ## Structure
 
@@ -204,6 +264,11 @@ tests/            tests sur des séries d'angles synthétiques
 - Le lest (ceinture, chaîne) peut gêner la détection des hanches.
 - Les différences de morphologie faussent la comparaison d'angles bruts : on
   compare des profils de courbe normalisés.
+- L'angle du coude mesuré en 2D peut perdre quelques degrés quand la caméra
+  n'est pas tout à fait de profil : un verrouillage à la limite du seuil
+  peut être refusé à tort (essai de Coll Fernandez).
+- Les retransmissions changent de caméra : un essai n'est exploitable que si
+  l'appui du départ, la descente et la remontée sont filmés de profil.
 
 ## Licence
 

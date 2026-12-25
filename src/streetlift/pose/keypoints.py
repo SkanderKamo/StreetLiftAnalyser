@@ -102,3 +102,30 @@ def select_main_person(tracks: Sequence[pd.DataFrame]) -> int:
         raise ValueError("Aucune piste de personne à départager.")
     counts = [int(visible_frames_mask(track).sum()) for track in tracks]
     return int(np.argmax(counts))
+
+
+def fill_short_gaps(keypoints: pd.DataFrame, max_gap_s: float) -> pd.DataFrame:
+    """Comble par interpolation linéaire les trous de `max_gap_s` au plus.
+
+    Chaque coordonnée est traitée seule. Seuls les trous encadrés par deux
+    valeurs connues sont comblés : un trou plus long, ou en début ou fin de
+    série, reste NaN pour ne pas inventer de mouvement. Sports2D compte sa
+    limite en images ; la donner en secondes rend le comblement indépendant
+    de la fréquence de la vidéo.
+    """
+    filled = keypoints.copy()
+    time_s = keypoints["time_s"].to_numpy(dtype=float)
+    for column in keypoints.filter(regex=r"_(x|y)_px$").columns:
+        values = keypoints[column].to_numpy(dtype=float)
+        known = np.flatnonzero(np.isfinite(values))
+        if known.size < 2:
+            continue
+        result = values.copy()
+        for before, after in zip(known[:-1], known[1:], strict=True):
+            if after - before > 1 and time_s[after] - time_s[before] <= max_gap_s:
+                gap = slice(before + 1, after)
+                result[gap] = np.interp(
+                    time_s[gap], time_s[[before, after]], values[[before, after]]
+                )
+        filled[column] = result
+    return filled
