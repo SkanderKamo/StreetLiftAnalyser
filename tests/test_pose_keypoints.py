@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from streetlift.pose.keypoints import (
+    fill_short_gaps,
     parse_trc,
     read_trc,
     select_main_person,
@@ -95,3 +96,25 @@ def test_select_main_person_prefers_longest_track():
 def test_select_main_person_without_track_raises():
     with pytest.raises(ValueError, match="Aucune piste"):
         select_main_person([])
+
+
+def test_fill_short_gaps_interpolates_only_short_inner_gaps():
+    nan = np.nan
+    keypoints = pd.DataFrame(
+        {
+            "frame": range(9),
+            "time_s": np.arange(9) * 0.1,
+            # trou de 0,2 s (comblé), puis trou de 0,4 s (gardé)
+            "left_elbow_x_px": [0.0, nan, 20.0, 30.0, nan, nan, nan, 70.0, 80.0],
+            # trous en début et en fin de série : gardés
+            "left_elbow_y_px": [nan, 10.0, nan, 30.0, 40.0, 50.0, 60.0, 70.0, nan],
+        }
+    )
+
+    filled = fill_short_gaps(keypoints, max_gap_s=0.25)
+
+    assert filled["left_elbow_x_px"].tolist()[:4] == pytest.approx([0, 10, 20, 30])
+    assert np.isnan(filled["left_elbow_x_px"].iloc[4:7]).all()
+    assert filled["left_elbow_y_px"].iloc[2] == pytest.approx(20.0)
+    assert np.isnan(filled["left_elbow_y_px"].iloc[[0, 8]]).all()
+    assert keypoints["left_elbow_x_px"].isna().sum() == 4  # entrée intacte

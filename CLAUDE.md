@@ -33,6 +33,7 @@ contraire.
 - Extraction de pose : `uv run streetlift-pose data/samples/<vidéo>.mp4`
 - Répétitions et phases : `uv run streetlift-reps outputs/<vidéo>/angles.csv --exercise dip`
 - Validité des répétitions : `uv run streetlift-judge outputs/<vidéo> --exercise dip`
+- Profils de référence : `uv run streetlift-reference <id du clip> [--offset-s N]`
 - Tests : `uv run pytest`
 - Lint et format : `uv run ruff check . && uv run ruff format .`
 - Démo : `uv run streamlit run app/main.py`

@@ -1,0 +1,33 @@
+clip:
+  id: zlat_dip_2022_moscow_190
+  athlete: Mathew Zlat
+  exercise: dip
+  load_kg: 190.0
+  competition: Compétition officielle à Moscou (nom non indiqué dans la vidéo)
+  date: '2022-01-06'
+  url: https://www.youtube.com/shorts/j9HrkgyodGg
+  start_s: 6.3
+  end_s: 13.5
+  view: profile
+  status: retained
+  notes: 'Chaîne de l''athlète. Record du monde annoncé « in an official competition ». Caméra
+    fixe côté droit, légèrement en avant ; barres horizontales dans l''image, corps entier
+    visible, lest visible. Date = publication (la date de la compétition n''est pas donnée).
+    Le Short enchaîne deux essais : 175 kg puis 190 kg (coupe à 6,1 s, mesurée le 25/12).
+    Descente vers 7,8 s, verrouillage final vers 11,5 s, sortie des barres à 14 s, hors fenêtre.'
+extraction:
+  extracted: '2026-12-25'
+  offset_s: 0.75
+  track: 2
+  n_tracks: 24
+  visible_ratio: 1.0
+  side: left
+  fps_hz: 60.0
+  n_frames: 433
+  n_reps: 1
+  verdicts:
+    WSF:
+    - valid
+    ISF:
+    - valid
+  problems: []

@@ -27,8 +27,8 @@ clips:
     competition: Compétition officielle à Moscou (nom non indiqué dans la vidéo)
     date: 2022-01-06
     url: https://www.youtube.com/shorts/j9HrkgyodGg
-    start_s: 7.0
-    end_s: 14.8
+    start_s: 6.3
+    end_s: 13.5
     view: profile
     status: retained
     notes: >-
@@ -36,7 +36,9 @@ clips:
       competition ». Caméra fixe côté droit, légèrement en avant ; barres
       horizontales dans l'image, corps entier visible, lest visible.
       Date = publication (la date de la compétition n'est pas donnée).
-      Le Short enchaîne deux essais : 175 kg puis 190 kg.
+      Le Short enchaîne deux essais : 175 kg puis 190 kg (coupe à 6,1 s,
+      mesurée le 25/12). Descente vers 7,8 s, verrouillage final vers
+      11,5 s, sortie des barres à 14 s, hors fenêtre.
 
   - id: zlat_dip_2022_moscow_175
     athlete: Mathew Zlat
@@ -124,8 +126,8 @@ clips:
     competition: Championnat d'Espagne de streetlifting 2023, Castellón de la Plana
     date: 2023-06-17
     url: https://www.youtube.com/shorts/OiyRnIEMpIs
-    start_s: 18.0
-    end_s: 28.0
+    start_s: 18.5
+    end_s: 27.8
     view: profile
     status: retained
     notes: >-
@@ -134,7 +136,8 @@ clips:
       L'arbitre au premier plan masque par moments les hanches et les jambes ;
       haut du corps toujours visible. Date lue sur le titre du récapitulatif
       jAlnOaaeikU. La même vidéo montre aussi 140 kg (0–7,5 s) et 155 kg
-      (7,8–17,5 s) sous le même angle.
+      (7,8–17,5 s) sous le même angle. Fondus enchaînés vers 18,3 s et
+      27,95 s (mesurés le 25/12), exclus de la fenêtre.
 
   - id: coll_dip_2023_spain_170
     athlete: Pere Coll Fernandez
@@ -220,6 +223,38 @@ clips:
     notes: Le Short BGlZVQ6EnR8 (170 kg, même compétition) est aussi filmé de face.
 
   # --- Dylan Baki Heurteux ---------------------------------------------------
+  - id: heurteux_dip_2026_fnsl_180
+    athlete: Dylan Baki Heurteux
+    exercise: dip
+    load_kg: 180
+    competition: Championnat de France FNSL Elite 2026 (-94 kg), retransmission officielle
+    date: 2026-05-17
+    url: https://www.youtube.com/watch?v=JR_Uqpwrgk0
+    start_s: 13110.0
+    end_s: 13124.0
+    view: profile
+    status: rejected
+    reason: >-
+      Départ hors du plan de profil : la réalisation passe de la caméra de
+      face à celle de profil (13 109,75 s) pendant la descente, l'appui bras
+      tendus du départ n'est filmé que de face. Extraction du 25/12 : coude
+      mal placé pendant la descente (tenue noire sur fond de public), aucune
+      répétition découpable. Les essais 1 et 2, sous le même angle, restent
+      à vérifier.
+    notes: >-
+      3e essai, valide (le bandeau affiche ensuite « Dip: 180 kg »). Caméra
+      fixe de profil gauche, barres horizontales ; les plans de face qui
+      précèdent (jusqu'à 13 109,75 s) sont hors fenêtre. Timing revu image
+      par image le 25/12 : l'athlète est déjà en appui bras tendus à la coupe
+      vers le profil, point bas vers 13 114 s, verrouillage 13 115–13 118 s,
+      descente des barres à partir de 13 119 s. Des personnes passent devant
+      à partir de 13 119 s, fumée de scène ensuite ; le tableau des scores couvre le tiers
+      droit de l'image sans masquer l'athlète, le bandeau du bas cache les
+      jambes. Identité recoupée avec le vlog de l'athlète 3czN1_hotTQ (même
+      compétition, crâne rasé, t-shirt « BAKI HD »). Essais 1 (162,5 kg, vers
+      11 740–11 870 s) et 2 (172,5 kg, vers 12 396–12 510 s) sous le même
+      angle.
+
   - id: heurteux_pullup_2026_fnsl_92_5
     athlete: Dylan Baki Heurteux
     exercise: pullup
@@ -272,7 +307,47 @@ clips:
     reason: Trois-quarts avant en contre-plongée, plans coupés.
     notes: Essai à 157,5 kg vers 501–511 s, même type d'image.
 
+  - id: heurteux_dip_fibo_160
+    athlete: Dylan Baki Heurteux
+    exercise: dip
+    load_kg: 160
+    competition: Démonstration au salon FIBO, Cologne (pas une compétition officielle)
+    url: https://www.youtube.com/shorts/k_aiUyeVMQw
+    start_s: 0.0
+    end_s: 9.5
+    view: profile
+    status: candidate
+    notes: >-
+      Chaîne de l'athlète, publié le 2025-03-12 (date du tournage inconnue).
+      Profil droit légèrement en avant, caméra tenue à la main, bord gauche
+      de l'image proche du corps, public derrière.
+      Premier essai net de 0 à 9,5 s, la caméra tourne ensuite. Secours si un
+      essai hors compétition officielle est accepté.
+
   # --- Théo Goutte-Toquet ----------------------------------------------------
+  - id: goutte_toquet_dip_2026_fnsl_183
+    athlete: Théo Goutte-Toquet
+    exercise: dip
+    load_kg: 183
+    competition: Championnat de France FNSL Elite 2026 (-94 kg), retransmission officielle
+    date: 2026-05-17
+    url: https://www.youtube.com/watch?v=JR_Uqpwrgk0
+    start_s: 13232.0
+    end_s: 13246.0
+    view: profile
+    status: retained
+    notes: >-
+      3e essai, valide (le bandeau affiche ensuite « Dip: 183 kg »). Même
+      caméra que heurteux_dip_2026_fnsl_180. Plan de face jusqu'à 13 231 s
+      (hors fenêtre), puis profil : verrouillage 13 234 s, point bas vers
+      13 237 s, retour en haut 13 241 s, sortie dans la fumée 13 243–13 245 s.
+      Fenêtre courte : peu d'images de verrouillage avant la descente.
+      Pas encore extrait (25/12) : vérifier d'abord que l'appui de départ est
+      bien filmé de profil, ce qui n'était pas le cas pour Heurteux.
+      Identité d'après le bandeau officiel, recoupée avec le Short
+      z6gyCgadYcQ (même physionomie). Essais 1 (162,5 kg, vers
+      11 688–11 730 s) et 2 (175 kg, vers 12 516–12 570 s) sous le même angle.
+
   - id: goutte_toquet_dip_2026_190_25
     athlete: Théo Goutte-Toquet
     exercise: dip
@@ -287,6 +362,47 @@ clips:
     notes: Chaîne MPDS (équipementier), record du monde annoncé.
 
   # --- Tom Berthier ----------------------------------------------------------
+  - id: berthier_dip_2023_fnsl_145
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 145
+    competition: >-
+      Championnat national FNSL 4 mouvements 2023 (-87 kg), jour 2,
+      retransmission officielle
+    date: 2023-12-10
+    url: https://www.youtube.com/watch?v=zVxRHhrMxeg
+    start_s: 11958.0
+    end_s: 11980.5
+    view: profile
+    status: retained
+    notes: >-
+      1er essai (bandeau « Dips At #1 : 145 kg »). Caméra rapprochée de
+      profil, barres horizontales ; plan large avant 11 949 s et à partir de
+      11 980,8 s (coupe mesurée le 25/12). La fenêtre commence à 11 958 s,
+      début de l'extrait récupéré : l'athlète tient déjà les barres, la
+      descente a lieu vers 11 969–11 972 s. Le bandeau du nom couvre en partie le poignet proche, le bas
+      du corps sort du cadre sous les barres. Les bandeaux de cette
+      retransmission sont parfois en retard sur l'image (à 13 201 s,
+      « TOM B. » s'affiche sur un autre athlète) : identité recoupée avec le
+      Short de l'athlète UlIrc7t2Vp8 (« FNSL 2023 -87kg : Vice champion »),
+      qui reprend ce même essai à 25–31 s.
+
+  - id: berthier_dip_2026_fnsl_170
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 170
+    competition: Championnat de France FNSL Elite 2026 (-101 kg), retransmission officielle
+    date: 2026-05-17
+    url: https://www.youtube.com/watch?v=JR_Uqpwrgk0
+    start_s: 10295.0
+    end_s: 10330.0
+    view: profile
+    status: rejected
+    reason: >-
+      Identité douteuse : le bandeau annonce Berthier, mais l'athlète filmé
+      (cheveux bruns bouclés) ne ressemble pas à celui des Shorts de sa
+      chaîne (blond, cheveux courts).
+
   - id: berthier_dip_2023_fnsl_150
     athlete: Tom Berthier
     exercise: dip
@@ -318,3 +434,16 @@ clips:
     view: three_quarter
     status: rejected
     reason: Entraînement, trois-quarts arrière.
+
+  - id: berthier_dip_training_150
+    athlete: Tom Berthier
+    exercise: dip
+    load_kg: 150
+    competition: Entraînement (hors compétition)
+    url: https://www.youtube.com/shorts/xiSXKZ-d3xo
+    view: profile
+    status: rejected
+    reason: Entraînement, pas un essai de compétition.
+    notes: >-
+      Chaîne de l'athlète. Profil gauche net, caméra fixe, corps entier
+      visible : utilisable si les essais d'entraînement sont acceptés un jour.

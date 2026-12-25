@@ -1,0 +1,37 @@
+clip:
+  id: berthier_dip_2023_fnsl_145
+  athlete: Tom Berthier
+  exercise: dip
+  load_kg: 145.0
+  competition: Championnat national FNSL 4 mouvements 2023 (-87 kg), jour 2, retransmission
+    officielle
+  date: '2023-12-10'
+  url: https://www.youtube.com/watch?v=zVxRHhrMxeg
+  start_s: 11958.0
+  end_s: 11980.5
+  view: profile
+  status: retained
+  notes: '1er essai (bandeau « Dips At #1 : 145 kg »). Caméra rapprochée de profil, barres
+    horizontales ; plan large avant 11 949 s et à partir de 11 980,8 s (coupe mesurée le 25/12).
+    La fenêtre commence à 11 958 s, début de l''extrait récupéré : l''athlète tient déjà les
+    barres, la descente a lieu vers 11 969–11 972 s. Le bandeau du nom couvre en partie le
+    poignet proche, le bas du corps sort du cadre sous les barres. Les bandeaux de cette retransmission
+    sont parfois en retard sur l''image (à 13 201 s, « TOM B. » s''affiche sur un autre athlète)
+    : identité recoupée avec le Short de l''athlète UlIrc7t2Vp8 (« FNSL 2023 -87kg : Vice
+    champion »), qui reprend ce même essai à 25–31 s.'
+extraction:
+  extracted: '2026-12-25'
+  offset_s: 11957.6
+  track: 0
+  n_tracks: 21
+  visible_ratio: 0.939
+  side: right
+  fps_hz: 60.0
+  n_frames: 1350
+  n_reps: 1
+  verdicts:
+    WSF:
+    - valid
+    ISF:
+    - valid
+  problems: []

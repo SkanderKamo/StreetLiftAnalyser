@@ -24,6 +24,7 @@ dev = [
 streetlift-pose = "streetlift.pose.cli:main"
 streetlift-reps = "streetlift.reps.cli:main"
 streetlift-judge = "streetlift.rules.cli:main"
+streetlift-reference = "streetlift.compare.reference_cli:main"
 
 [project.optional-dependencies]
 # Extraction de pose : lourd (RTMPose, onnxruntime, OpenCV), donc optionnel.
